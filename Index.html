@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <title>Aplikasi SiJURDIK</title>
+    <script src="https://cdn.tailwindcss.com" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Dinamis Orientation & Margin untuk Print (Ruang Staples) -->
+    <style id="pageOrientation">
+        @page { size: A4 portrait; margin: 30mm 10mm 15mm 10mm; }
+    </style>
+
+    <style>
+        :root,
+        html[data-theme="sage-stone"] {
+            --stone-bg: #f4f1ea;
+            --stone-surface: #fbf9f5;
+            --stone-border: #dfd8cc;
+            --stone-text: #2f3530;
+            --stone-muted: #687068;
+            --stone-hover: #f2efe8;
+            --stone-tab-hover: #ece7dc;
+            --stone-head: #ece7dc;
+            --stone-subtle: #f2eee4;
+            --stone-input-bg: #ffffff;
+            --stone-input-border: #d6cfc2;
+            --sage-primary: #4f6d5d;
+            --sage-dark: #3b5346;
+            --sage-soft: #e6ede8;
+            --terracotta: #b86b4b;
+            --nav-from: #384e42;
+            --nav-via: #476153;
+            --nav-to: #34483d;
+            --login-from: #2b3a32;
+            --login-via: #3c5246;
+            --login-to: #232b26;
+        }
+
+        html[data-theme="ocean-slate"] {
+            --stone-bg: #eef2f6;
+            --stone-surface: #f9fbfd;
+            --stone-border: #cfdbe5;
+            --stone-text: #23303d;
+            --stone-muted: #5a6b7c;
+            --stone-hover: #e9eff5;
+            --stone-tab-hover: #e2e9f0;
+            --stone-head: #e1e8f0;
+            --stone-subtle: #edf2f7;
+            --stone-input-bg: #ffffff;
+            --stone-input-border: #c5d2de;
+            --sage-primary: #3b637d;
+            --sage-dark: #29485c;
+            --sage-soft: #e2edf4;
+            --terracotta: #b86b4b;
+            --nav-from: #273e4d;
+            --nav-via: #355468;
+            --nav-to: #213542;
+            --login-from: #1e313d;
+            --login-via: #2f4b5e;
+            --login-to: #18252e;
+        }
+
+        html[data-theme="forest-emerald"] {
+            --stone-bg: #eef3f0;
+            --stone-surface: #f9fcfa;
+            --stone-border: #cfe0d6;
+            --stone-text: #1f3329;
+            --stone-muted: #556d61;
+            --stone-hover: #e7f0eb;
+            --stone-tab-hover: #dfeae4;
+            --stone-head: #dce8e1;
+            --stone-subtle: #ebf2ee;
+            --stone-input-bg: #ffffff;
+            --stone-input-border: #c2d6ca;
+            --sage-primary: #2f6f55;
+            --sage-dark: #21523e;
+            --sage-soft: #dff0e8;
+            --terracotta: #b56a4a;
+            --nav-from: #1f4536;
+            --nav-via: #2b5d49;
+            --nav-to: #19382c;
+            --login-from: #18362a;
+            --login-via: #254f3e;
+            --login-to: #12261e;
+        }
+
+        html[data-theme="warm-terracotta"] {
+            --stone-bg: #f6efe9;
+            --stone-surface: #fcf9f6;
+            --stone-border: #e4d4c6;
+            --stone-text: #382c26;
+            --stone-muted: #756359;
+            --stone-hover: #f2e8e0;
+            --stone-tab-hover: #ece0d6;
+            --stone-head: #eadcd0;
+            --stone-subtle: #f4eae2;
+            --stone-input-bg: #ffffff;
+            --stone-input-border: #d9c6b6;
+            --sage-primary: #995843;
+            --sage-dark: #74402f;
+            --sage-soft: #f4e4de;
+            --terracotta: #995843;
+            --nav-from: #4e3229;
+            --nav-via: #664236;
+            --nav-to: #422a22;
+            --login-from: #3d2720;
+            --login-via: #59392f;
+            --login-to: #2b1b16;
+        }
+
+        html[data-theme="graphite-minimal"] {
+            --stone-bg: #f1f2f4;
+            --stone-surface: #fafbfc;
+            --stone-border: #d7dbe0;
+            --stone-text: #25292e;
+            --stone-muted: #616870;
+            --stone-hover: #eaedf0;
+            --stone-tab-hover: #e2e6ea;
+            --stone-head: #e1e5e9;
+            --stone-subtle: #eef0f3;
+            --stone-input-bg: #ffffff;
+            --stone-input-border: #cbd0d6;
+            --sage-primary: #47525e;
+            --sage-dark: #323b44;
+            --sage-soft: #e6eaee;
+            --terracotta: #9e5b48;
+            --nav-from: #2c333b;
+            --nav-via: #3c4550;
+            --nav-to: #23282e;
+            --login-from: #22272d;
+            --login-via: #343c46;
+            --login-to: #181c20;
+        }
+
+        html.dark-mode,
+        html.dark-mode[data-theme="sage-stone"] {
+            --stone-bg: #181d1a;
+            --stone-surface: #222925;
+            --stone-border: #36413b;
+            --stone-text: #e8ede9;
+            --stone-muted: #a4b0a8;
+            --stone-hover: #2a332d;
+            --stone-tab-hover: #2d3731;
+            --stone-head: #2b352f;
+            --stone-subtle: #1d2320;
+            --stone-input-bg: #191f1c;
+            --stone-input-border: #3e4a43;
+            --sage-primary: #638773;
+            --sage-dark: #486656;
+            --sage-soft: #2b3d33;
+            --terracotta: #d28766;
+        }
+
+        html.dark-mode[data-theme="ocean-slate"] {
+            --stone-bg: #141c23;
+            --stone-surface: #1d2832;
+            --stone-border: #314252;
+            --stone-text: #e4ecf3;
+            --stone-muted: #9eb0c0;
+            --stone-hover: #253340;
+            --stone-tab-hover: #293846;
+            --stone-head: #253442;
+            --stone-subtle: #18222b;
+            --stone-input-bg: #151e26;
+            --stone-input-border: #3a4d5f;
+            --sage-primary: #5787a6;
+            --sage-dark: #3f6680;
+            --sage-soft: #233745;
+        }
+
+        html.dark-mode[data-theme="forest-emerald"] {
+            --stone-bg: #131e19;
+            --stone-surface: #1b2b24;
+            --stone-border: #2e473c;
+            --stone-text: #e3efe9;
+            --stone-muted: #9ab3a6;
+            --stone-hover: #22362d;
+            --stone-tab-hover: #263c32;
+            --stone-head: #22372e;
+            --stone-subtle: #16231d;
+            --stone-input-bg: #14201b;
+            --stone-input-border: #355246;
+            --sage-primary: #469675;
+            --sage-dark: #327056;
+            --sage-soft: #203d31;
+        }
+
+        html.dark-mode[data-theme="warm-terracotta"] {
+            --stone-bg: #1f1916;
+            --stone-surface: #2b221e;
+            --stone-border: #463731;
+            --stone-text: #f2e8e2;
+            --stone-muted: #b8a499;
+            --stone-hover: #352a25;
+            --stone-tab-hover: #3a2e29;
+            --stone-head: #362b26;
+            --stone-subtle: #231c19;
+            --stone-input-bg: #1c1614;
+            --stone-input-border: #52413a;
+            --sage-primary: #c47d64;
+            --sage-dark: #9c5d47;
+            --sage-soft: #3d2c26;
+        }
+
+        html.dark-mode[data-theme="graphite-minimal"] {
+            --stone-bg: #16191d;
+            --stone-surface: #20242a;
+            --stone-border: #363c46;
+            --stone-text: #e8ecf0;
+            --stone-muted: #a3abb5;
+            --stone-hover: #282d35;
+            --stone-tab-hover: #2c313a;
+            --stone-head: #292e36;
+            --stone-subtle: #1a1e23;
+            --stone-input-bg: #171b1f;
+            --stone-input-border: #404854;
+            --sage-primary: #6c7a89;
+            --sage-dark: #515c68;
+            --sage-soft: #2c333b;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            background-color: var(--stone-bg);
+            color: var(--stone-text);
+            transition: background-color 0.22s ease, color 0.22s ease;
+        }
+
+        .theme-login-bg {
+            background-image: linear-gradient(135deg, var(--login-from) 0%, var(--login-via) 50%, var(--login-to) 100%);
+        }
+        .theme-nav-bg {
+            background-image: linear-gradient(to right, var(--nav-from), var(--nav-via), var(--nav-to));
+        }
+        .theme-banner-bg {
+            background-image: linear-gradient(to right, var(--nav-from), var(--sage-primary), var(--sage-dark));
+        }
+
+        .stone-card {
+            background-color: var(--stone-surface);
+            border: 1px solid var(--stone-border);
+            color: var(--stone-text);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.22s ease;
+        }
+        .stone-card:hover {
+            border-color: var(--sage-primary);
+            box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.2);
+        }
+        .sage-btn {
+            background: linear-gradient(135deg, var(--sage-primary) 0%, var(--sage-dark) 100%);
+            transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .sage-btn:hover {
+            filter: brightness(1.06);
+            box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.35);
+        }
+        .sage-btn:active {
+            transform: scale(0.98);
+        }
+        .stone-input {
+            background-color: var(--stone-input-bg);
+            border-color: var(--stone-input-border);
+            color: var(--stone-text);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.22s ease;
+        }
+        .stone-input:focus {
+            outline: none;
+            border-color: var(--sage-primary);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--sage-primary) 24%, transparent);
+        }
+        .stone-head {
+            background-color: var(--stone-head);
+            color: var(--stone-text);
+        }
+        .stone-subtle {
+            background-color: var(--stone-subtle);
+            border-color: var(--stone-border);
+        }
+        .stone-muted {
+            color: var(--stone-muted);
+        }
+        .admin-tab-btn {
+            transition: all 0.18s ease;
+        }
+        .admin-tab-btn.bg-sage-active {
+            background-color: var(--sage-primary) !important;
+            color: #ffffff !important;
+        }
+        .admin-tab-btn:not(.bg-sage-active) {
+            color: var(--stone-muted);
+        }
+        .admin-tab-btn:not(.bg-sage-active):hover {
+            transform: translateX(3px);
+            background-color: var(--stone-tab-hover);
+            color: var(--stone-text);
+        }
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+        tbody tr:hover {
+            background-color: var(--stone-hover);
+        }
+        html.dark-mode .border-\[\#dfd8cc\],
+        html.dark-mode .border-\[\#e5dfd4\],
+        html.dark-mode .border-\[\#e3dcd0\] {
+            border-color: var(--stone-border) !important;
+        }
+        html.dark-mode .bg-\[\#e7e2d8\] {
+            background-color: var(--stone-tab-hover) !important;
+            color: var(--stone-text) !important;
+        }
+        html.dark-mode .bg-\[\#e7e2d8\]:hover {
+            background-color: var(--stone-hover) !important;
+        }
+        html.dark-mode .bg-\[\#f7f2e7\],
+        html.dark-mode .bg-\[\#f8eee9\] {
+            background-color: var(--stone-subtle) !important;
+            border-color: var(--stone-border) !important;
+        }
+        html.dark-mode .bg-\[\#eef3ef\] {
+            background-color: var(--sage-soft) !important;
+            border-color: var(--stone-border) !important;
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-pop {
+            animation: modalPop 0.18s ease-out forwards;
+        }
+
+        @media print {
+            html, body {
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                overflow: visible !important;
+            }
+            #loginView, #appView, #loadingOverlay, #customAlertModal, 
+            #modalConfirmTTE, #modalResetPassUser, #modalConfirmDeleteUser, 
+            #modalEditUser, #modalPassword, #modalTTD, #modalRejectNote, #modalPhotoPreview, footer {
+                display: none !important;
+            }
+            .hidden-print {
+                display: none !important;
+            }
+            .printArea {
+                position: relative !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                color: black !important;
+                font-family: Tahoma, Geneva, Verdana, sans-serif !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .printArea table { page-break-inside: auto; }
+            .printArea tr { page-break-inside: avoid !important; break-inside: avoid !important; }
+            .printArea th { background-color: #e5e7eb !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .signature-table { page-break-inside: avoid !important; break-inside: avoid !important; margin-bottom: 0 !important; }
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col relative pb-10">
+
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-[#232924]/60 backdrop-blur-sm flex justify-center items-center z-50 text-[#fbf9f5] flex-col gap-2.5 hidden">
+        <i class="fa-solid fa-spinner fa-spin text-3xl text-[#c8d8ce]"></i>
+        <span class="text-xs font-semibold tracking-wide">REJOMA PASTI BISA!!!...</span>
+    </div>
+
+    <!-- CUSTOM ALERT MODAL -->
+    <div id="customAlertModal" class="fixed inset-0 bg-[#232924]/60 backdrop-blur-xs z-[100] hidden items-center justify-center p-4">
+        <div class="stone-card modal-pop rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
+            <div id="alertIconContainer" class="w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl">
+                <i id="alertIcon" class="fa-solid"></i>
+            </div>
+            <div>
+                <h3 id="alertTitle" class="text-lg font-bold">Pemberitahuan</h3>
+                <p id="alertMessage" class="text-xs stone-muted mt-2 leading-relaxed"></p>
+            </div>
+            <div id="alertActions" class="flex justify-center gap-2 pt-2">
+                <button id="alertBtnOk" onclick="closeCustomAlert()" class="w-full py-2.5 sage-btn text-white font-semibold text-xs rounded-xl shadow-md cursor-pointer">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI PASSPHRASE TTE -->
+    <div id="modalConfirmTTE" class="fixed inset-0 bg-[#232924]/60 backdrop-blur-xs z-[95] hidden items-center justify-center p-4">
+        <div class="stone-card modal-pop rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4">
+            <div class="w-12 h-12 bg-[#e6ede8] text-[#456152] rounded-full flex items-center justify-center text-xl mx-auto">
+                <i class="fa-solid fa-file-signature"></i>
+            </div>
+            <div class="text-center">
+                <h3 class="text-base font-bold">Konfirmasi TTE Bulanan</h3>
+                <p id="tteModalDesc" class="text-xs stone-muted mt-1">Masukkan Passphrase (Password Login Anda) untuk memproses TTE.</p>
+            </div>
+            <form onsubmit="handleConfirmTTE(event)" class="space-y-3">
+                <input type="hidden" id="tteTargetRole">
+                <div>
+                    <label class="block text-xs font-semibold stone-muted mb-1">Passphrase / Password Login Anda</label>
+                    <div class="relative">
+                        <input type="password" id="ttePassphraseInput" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm pr-10" placeholder="Masukkan password login">
+                        <button type="button" onclick="togglePasswordVisibility('ttePassphraseInput', 'tteEyeIcon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-[#7c857d] hover:text-[#3b5346]">
+                            <i id="tteEyeIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modalConfirmTTE')" class="w-1/2 py-2 bg-[#e7e2d8] text-xs font-semibold rounded-xl transition cursor-pointer">Batal</button>
+                    <button type="submit" class="w-1/2 py-2 sage-btn text-white text-xs font-semibold rounded-xl shadow cursor-pointer">Proses TTE</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL INTERAKTIF RESET PASSWORD PENGGUNA -->
+    <div id="modalResetPassUser" class="fixed inset-0 bg-[#232924]/60 backdrop-blur-xs z-[90] hidden items-center justify-center p-4">
+        <div class="stone-card modal-pop rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4">
+            <div class="w-12 h-12 bg-[#f5eadc] text-[#9c6428] rounded-full flex items-center justify-center text-xl mx-auto">
+                <i class="fa-solid fa-key"></i>
+            </div>
+            <div class="text-center">
+                <h3 class="text-base font-bold">Reset Password Pengguna</h3>
+                <p class="text-xs stone-muted mt-1">Masukkan password baru untuk akun <b id="resetTargetName">-</b></p>
+            </div>
+            <form onsubmit="handleConfirmResetPassUser(event)" class="space-y-3">
+                <input type="hidden" id="resetTargetUserId">
+                <div>
+                    <label class="block text-xs font-semibold stone-muted mb-1">Password Baru</label>
+                    <input type="password" id="resetNewPassInput" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm" placeholder="Masukkan password baru">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modalResetPassUser')" class="w-1/2 py-2 bg-[#e7e2d8] text-xs font-semibold rounded-xl transition cursor-pointer">Batal</button>
+                    <button type="submit" class="w-1/2 py-2 bg-[#b4742d] hover:bg-[#9b6224] text-white text-xs font-semibold rounded-xl shadow transition cursor-pointer">Reset Pass</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI HAPUS PENGGUNA -->
+    <div id="modalConfirmDeleteUser" class="fixed inset-0 bg-[#232924]/60 backdrop-blur-xs z-[90] hidden items-center justify-center p-4">
+        <div class="stone-card modal-pop rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
+            <div class="w-12 h-12 bg-[#f6e4de] text-[#a84b36] rounded-full flex items-center justify-center text-xl mx-auto">
+                <i class="fa-solid fa-user-xmark"></i>
+            </div>
+            <div>
+                <h3 class="text-base font-bold">Hapus Pengguna?</h3>
+                <p class="text-xs stone-muted mt-1">Apakah Anda yakin ingin menghapus akun <b id="delTargetName">-</b>? Tindakan ini tidak dapat dibatalkan.</p>
+            </div>
+            <input type="hidden" id="delTargetUserId">
+            <div class="flex justify-center gap-2 pt-2">
+                <button type="button" onclick="closeModal('modalConfirmDeleteUser')" class="w-1/2 py-2 bg-[#e7e2d8] text-xs font-semibold rounded-xl transition cursor-pointer">Batal</button>
+                <button type="button" onclick="handleConfirmDeleteUser()" class="w-1/2 py-2 bg-[#b5523d] hover:bg-[#994230] text-white text-xs font-semibold rounded-xl shadow transition cursor-pointer">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN CONTAINER -->
+    <div id="loginView" class="theme-login-bg min-h-screen flex flex-col justify-center items-center px-4 relative overflow-hidden">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#9cb3a4]/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-[#d6c7b2]/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="bg-[#fbf9f5]/12 backdrop-blur-xl p-8 rounded-2xl shadow-2xl w-full max-w-md border border-[#e7dfd3]/25 relative z-10 text-[#fbf9f5]">
+            <div class="text-center mb-6">
+                <img id="loginLogo" src="https://via.placeholder.com/100?text=LOGO" alt="Logo Sekolah" class="h-24 mx-auto mb-3 object-contain drop-shadow-md">
+                <h1 id="loginSchoolName" class="text-xl font-extrabold tracking-wide text-white drop-shadow">SDN REJOMULYO</h1>
+                <h2 class="text-xl font-extrabold tracking-wide text-[#dce6df] drop-shadow mt-0.5">SiJURDIK</h2>
+                <p class="text-xs text-[#d6dfd9]/85 mt-1">Sistem Informasi Jurnal Pendidik & Kependidikan</p>
+                <div class="w-2/3 h-px bg-gradient-to-r from-transparent via-[#dce6df]/60 to-transparent mx-auto my-3"></div>
+                <p class="text-xs text-[#e6dfd5]/85 mt-1 italic">"Digitalisasi Jurnal, Tertib Administrasi"</p>  
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-[#e6ede8] mb-1">Username</label>
+                    <input type="text" id="loginUsername" required class="w-full px-3 py-2 bg-[#fbf9f5]/12 border border-[#e6dfd5]/25 text-white placeholder-[#d6dfd9]/55 rounded-lg focus:ring-2 focus:ring-[#a8c0b1] focus:bg-[#fbf9f5]/20 focus:outline-none transition text-sm" placeholder="Masukkan username">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#e6dfd5] mb-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required class="w-full px-3 py-2 bg-[#fbf9f5]/12 border border-[#e6dfd5]/25 text-white placeholder-[#d6dfd9]/55 rounded-lg focus:ring-2 focus:ring-[#a8c0b1] focus:bg-[#fbf9f5]/20 focus:outline-none transition text-sm pr-10" placeholder="Masukkan password">
+                        <button type="button" onclick="togglePasswordVisibility('loginPassword', 'eyeIcon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-[#d6dfd9] hover:text-white">
+                            <i id="eyeIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#e6dfd5] mb-1">Tahun Kerja</label>
+                    <select id="loginYear" class="w-full px-3 py-2 bg-[#2b3831]/90 border border-[#e6dfd5]/25 text-white rounded-lg focus:ring-2 focus:ring-[#a8c0b1] focus:outline-none transition text-sm"></select>
+                </div>
+                <button type="submit" class="w-full sage-btn text-white font-bold py-2.5 rounded-lg border border-[#e6dfd5]/20 mt-2 cursor-pointer">
+                    <i class="fa-solid fa-right-to-bracket mr-2"></i> Masuk Aplikasi
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="appView" class="hidden flex-1 flex flex-col">
+        <nav class="theme-nav-bg text-[#fbf9f5] shadow-md border-b border-white/15 sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img id="navLogo" src="" alt="Logo" class="h-10 w-10 object-contain bg-[#fbf9f5] rounded-lg p-1 shadow-xs">
+                    <div>
+                        <h2 id="navSchoolName" class="font-bold text-sm md:text-base leading-tight">Nama Sekolah</h2>
+                        <p id="navUserInfo" class="text-xs text-[#d6e2da]">Nama User | Jabatan</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button id="themeToggleBtn" type="button" onclick="toggleThemeMode()" title="Ganti Light / Dark Mode" class="text-xs bg-black/25 hover:bg-black/35 border border-white/15 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition cursor-pointer">
+                        <i id="themeToggleIcon" class="fa-solid fa-moon text-[#e8dfc8]"></i>
+                        <span id="themeToggleLabel" class="hidden md:inline">Dark</span>
+                    </button>
+                    <button onclick="openModal('modalPassword')" class="text-xs bg-black/25 hover:bg-black/35 border border-white/10 px-3 py-1.5 rounded-lg flex items-center gap-1 transition cursor-pointer">
+                        <i class="fa-solid fa-key"></i> <span class="hidden md:inline">Ubah Password</span>
+                    </button>
+                    <button onclick="logout()" class="text-xs bg-[#b5523d] hover:bg-[#9c4431] px-3 py-1.5 rounded-lg flex items-center gap-1 font-medium transition cursor-pointer">
+                        <i class="fa-solid fa-power-off"></i> <span class="hidden md:inline">Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+            
+            <!-- ADMIN PANEL WITH SIDEBAR -->
+            <div id="adminPanel" class="hidden flex flex-col md:flex-row gap-6">
+                <div class="w-full md:w-64 stone-card p-4 rounded-xl h-fit space-y-2">
+                    <div class="text-xs font-bold stone-muted uppercase tracking-wider px-3 mb-2">Navigasi Admin</div>
+                    <button id="btn-tab-dashboard" onclick="switchAdminTab('dashboard')" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-2.5 bg-sage-active text-white shadow-xs cursor-pointer">
+                        <i class="fa-solid fa-chart-line w-4"></i> Dashboard
+                    </button>
+                    <button id="btn-tab-profil" onclick="switchAdminTab('profil')" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-school w-4"></i> Profil Sekolah
+                    </button>
+                    <button id="btn-tab-pengguna" onclick="switchAdminTab('pengguna')" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-users-gear w-4"></i> Kelola Pengguna
+                    </button>
+                    <button id="btn-tab-tema" onclick="switchAdminTab('tema')" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-palette w-4"></i> Ganti Tema
+                    </button>
+                    <button id="btn-tab-pengaturan" onclick="switchAdminTab('pengaturan')" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-gears w-4"></i> Pengaturan
+                    </button>
+                </div>
+
+                <div class="flex-1 space-y-6">
+                    
+                    <!-- TAB 1: DASHBOARD -->
+                    <div id="tab-dashboard" class="admin-tab-content space-y-6">
+                        <div class="theme-banner-bg text-[#fbf9f5] p-6 rounded-xl shadow-sm border border-white/10">
+                            <h2 class="text-lg font-bold">Selamat datang di Aplikasi SiJURDIK <span id="dashSchoolNameText">-</span></h2>
+                            <p class="text-xs text-[#e4ece7] mt-1">Ringkasan aktivitas pengguna dan progres jurnal harian Tendik & Kependidikan.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="stone-card p-5 rounded-xl flex items-center gap-4">
+                                <div class="w-12 h-12 bg-[#e6ede8] text-[#456152] rounded-xl flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs stone-muted font-medium">Jumlah Kepala Sekolah</div>
+                                    <div id="dashTotalKepsek" class="text-2xl font-bold">0</div>
+                                </div>
+                            </div>
+                            <div class="stone-card p-5 rounded-xl flex items-center gap-4">
+                                <div class="w-12 h-12 bg-[#efe6da] text-[#8a653c] rounded-xl flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs stone-muted font-medium">Jumlah Tendik & Guru</div>
+                                    <div id="dashTotalTendik" class="text-2xl font-bold">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stone-card p-6 rounded-xl space-y-4">
+                            <h3 class="font-bold text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-[var(--sage-primary)]"></i> Progres Jurnal Pegawai & Guru
+                            </h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs border-collapse">
+                                    <thead class="stone-head font-semibold">
+                                        <tr>
+                                            <th class="p-2.5 border border-[#dfd8cc]">Nama Pengguna</th>
+                                            <th class="p-2.5 border border-[#dfd8cc]">Role & Jabatan</th>
+                                            <th class="p-2.5 border border-[#dfd8cc] text-center">Total Jurnal</th>
+                                            <th class="p-2.5 border border-[#dfd8cc] text-center">Disetujui</th>
+                                            <th class="p-2.5 border border-[#dfd8cc] text-center">Menunggu / Ditolak</th>
+                                            <th class="p-2.5 border border-[#dfd8cc]">Progres Persetujuan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashTendikProgressBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: PROFIL SEKOLAH -->
+                    <div id="tab-profil" class="admin-tab-content hidden">
+                        <div class="stone-card p-6 rounded-xl max-w-4xl space-y-4">
+                            <h3 class="text-base font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-school text-[var(--sage-primary)]"></i> Profil Sekolah & Pengaturan Cetak
+                            </h3>
+                            <form onsubmit="handleSaveSettings(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold stone-muted mb-1">Nama Sekolah</label>
+                                        <input type="text" id="cfgSchoolName" class="stone-input w-full px-3 py-2 border rounded-lg text-sm" required placeholder="Contoh: SDN Rejomulyo">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold stone-muted mb-1">Alamat Sekolah</label>
+                                        <textarea id="cfgSchoolAddress" rows="1" class="stone-input w-full px-3 py-2 border rounded-lg text-sm" placeholder="Masukkan alamat lengkap sekolah..."></textarea>
+                                    </div>
+                                </div>
+                                <hr class="border-[#dfd8cc]">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold stone-muted mb-1">Logo Sekolah (PNG Transparan)</label>
+                                        <input type="file" id="cfgSchoolLogo" accept="image/png" class="w-full text-xs stone-muted">
+                                        <p class="text-[10px] stone-muted mt-1">*Digunakan pada menu navigasi.</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold stone-muted mb-1">Kop Surat (PNG/JPG)</label>
+                                        <input type="file" id="cfgSchoolKop" accept="image/png, image/jpeg" class="w-full text-xs stone-muted">
+                                        <p class="text-[10px] stone-muted mt-1">*Ditampilkan pada lembar cetak PDF (Khusus Tendik).</p>
+                                    </div>
+                                    <div class="bg-[#eef3ef] p-3 rounded-lg border border-[#ccd8cf]">
+                                        <label class="block text-xs font-bold text-[#3b5346] mb-1"><i class="fa-solid fa-stamp"></i> Stempel (PNG Transparan)</label>
+                                        <input type="file" id="cfgSchoolStempel" accept="image/png" class="w-full text-xs text-[#4f6d5d]">
+                                        <p class="text-[10px] text-[#4f6d5d] mt-1">*Otomatis menimpa TTE Kepsek.</p>
+                                    </div>
+                                </div>
+                                <button type="submit" class="sage-btn text-white px-5 py-2.5 rounded-lg text-xs font-semibold shadow w-full md:w-auto cursor-pointer">
+                                    Simpan Pengaturan Profil
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: KELOLA PENGGUNA -->
+                    <div id="tab-pengguna" class="admin-tab-content hidden space-y-6">
+                        <div class="stone-card p-6 rounded-xl space-y-4">
+                            <h3 class="text-base font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus text-[var(--sage-primary)]"></i> Tambah Pengguna Baru
+                            </h3>
+                            <form onsubmit="handleAddUser(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><label class="block text-xs font-semibold stone-muted mb-1">Nama Lengkap</label><input type="text" id="usrName" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                                <div><label class="block text-xs font-semibold stone-muted mb-1">NIP</label><input type="text" id="usrNip" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                                <div><label class="block text-xs font-semibold stone-muted mb-1">Jabatan</label><input type="text" id="usrJabatan" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                                <div>
+                                    <label class="block text-xs font-semibold stone-muted mb-1">Role</label>
+                                    <select id="usrRole" class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                                        <option value="Tendik">Tendik</option>
+                                        <option value="Guru">Guru</option>
+                                        <option value="Kepala Sekolah">Kepala Sekolah</option>
+                                        <option value="Admin">Admin</option>
+                                    </select>
+                                </div>
+                                <div><label class="block text-xs font-semibold stone-muted mb-1">Username Login</label><input type="text" id="usrUsername" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                                <div><label class="block text-xs font-semibold stone-muted mb-1">Password</label><input type="password" id="usrPassword" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                                <div class="md:col-span-2"><button type="submit" class="sage-btn text-white px-4 py-2 rounded-lg text-xs font-semibold shadow cursor-pointer">+ Tambah Pengguna</button></div>
+                            </form>
+                        </div>
+
+                        <div class="stone-card p-6 rounded-xl space-y-4">
+                            <h3 class="text-base font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-users text-[var(--sage-primary)]"></i> Daftar Pengguna
+                            </h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs border-collapse">
+                                    <thead class="stone-head font-semibold">
+                                        <tr>
+                                            <th class="p-2 border border-[#dfd8cc]">Nama / NIP</th>
+                                            <th class="p-2 border border-[#dfd8cc]">Jabatan</th>
+                                            <th class="p-2 border border-[#dfd8cc]">Role</th>
+                                            <th class="p-2 border border-[#dfd8cc]">Username</th>
+                                            <th class="p-2 border border-[#dfd8cc] text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: GANTI TEMA (BERLAKU UNTUK SEMUA USER) -->
+                    <div id="tab-tema" class="admin-tab-content hidden space-y-6">
+                        <div class="stone-card p-6 rounded-xl max-w-4xl space-y-5">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                <div>
+                                    <h3 class="text-base font-bold flex items-center gap-2">
+                                        <i class="fa-solid fa-palette text-[var(--sage-primary)]"></i> Ganti Tema Aplikasi (Global)
+                                    </h3>
+                                    <p class="text-xs stone-muted mt-0.5">Perubahan tema disimpan ke pengaturan sekolah agar otomatis diterapkan ke semua akun (Admin, Kepala Sekolah, Tendik, dan Guru).</p>
+                                </div>
+                                <span id="activeThemeBadge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--sage-soft)] text-[var(--stone-text)] border border-[var(--stone-border)] w-fit">
+                                    Aktif: Sage & Warm Stone
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="themePresetCards">
+                                <button type="button" data-theme-key="sage-stone" onclick="selectThemeCard('sage-stone')" class="theme-card-btn p-4 rounded-xl border-2 text-left transition cursor-pointer stone-subtle">
+                                    <div class="flex items-center gap-1.5 mb-3">
+                                        <span class="w-5 h-5 rounded-full bg-[#4f6d5d] border border-black/10"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#f4f1ea] border border-black/15"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#b86b4b] border border-black/10"></span>
+                                    </div>
+                                    <div class="font-bold text-sm">Sage & Warm Stone</div>
+                                    <div class="text-[11px] stone-muted mt-1">Default SDN Rejomulyo, tenang & profesional.</div>
+                                </button>
+
+                                <button type="button" data-theme-key="ocean-slate" onclick="selectThemeCard('ocean-slate')" class="theme-card-btn p-4 rounded-xl border-2 text-left transition cursor-pointer stone-subtle">
+                                    <div class="flex items-center gap-1.5 mb-3">
+                                        <span class="w-5 h-5 rounded-full bg-[#3b637d] border border-black/10"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#eef2f6] border border-black/15"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#273e4d] border border-black/10"></span>
+                                    </div>
+                                    <div class="font-bold text-sm">Ocean Slate</div>
+                                    <div class="text-[11px] stone-muted mt-1">Biru keabu-abuan bersih, modern & tajam.</div>
+                                </button>
+
+                                <button type="button" data-theme-key="forest-emerald" onclick="selectThemeCard('forest-emerald')" class="theme-card-btn p-4 rounded-xl border-2 text-left transition cursor-pointer stone-subtle">
+                                    <div class="flex items-center gap-1.5 mb-3">
+                                        <span class="w-5 h-5 rounded-full bg-[#2f6f55] border border-black/10"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#eef3f0] border border-black/15"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#1f4536] border border-black/10"></span>
+                                    </div>
+                                    <div class="font-bold text-sm">Forest Emerald</div>
+                                    <div class="text-[11px] stone-muted mt-1">Hijau institusi segar dengan kontras kuat.</div>
+                                </button>
+
+                                <button type="button" data-theme-key="warm-terracotta" onclick="selectThemeCard('warm-terracotta')" class="theme-card-btn p-4 rounded-xl border-2 text-left transition cursor-pointer stone-subtle">
+                                    <div class="flex items-center gap-1.5 mb-3">
+                                        <span class="w-5 h-5 rounded-full bg-[#995843] border border-black/10"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#f6efe9] border border-black/15"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#4e3229] border border-black/10"></span>
+                                    </div>
+                                    <div class="font-bold text-sm">Warm Terracotta</div>
+                                    <div class="text-[11px] stone-muted mt-1">Hangat editorial, nyaman untuk sesi panjang.</div>
+                                </button>
+
+                                <button type="button" data-theme-key="graphite-minimal" onclick="selectThemeCard('graphite-minimal')" class="theme-card-btn p-4 rounded-xl border-2 text-left transition cursor-pointer stone-subtle">
+                                    <div class="flex items-center gap-1.5 mb-3">
+                                        <span class="w-5 h-5 rounded-full bg-[#47525e] border border-black/10"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#f1f2f4] border border-black/15"></span>
+                                        <span class="w-5 h-5 rounded-full bg-[#2c333b] border border-black/10"></span>
+                                    </div>
+                                    <div class="font-bold text-sm">Graphite Minimal</div>
+                                    <div class="text-[11px] stone-muted mt-1">Netral monokrom ringan & minim distraksi.</div>
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button type="button" onclick="saveGlobalTheme()" class="sage-btn text-white px-5 py-2.5 rounded-lg text-xs font-semibold shadow flex items-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-check-double"></i> Terapkan & Simpan untuk Semua User
+                                </button>
+                                <span class="text-[11px] stone-muted">Tip: Light/Dark mode tetap bisa diatur per perangkat di navbar.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: PENGATURAN -->
+                    <div id="tab-pengaturan" class="admin-tab-content hidden space-y-6">
+                        <div class="stone-card p-6 rounded-xl border-[#d9be97] space-y-4 max-w-3xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-[#f5eadc] text-[#9c6428] rounded-lg flex items-center justify-center text-lg font-bold">
+                                    <i class="fa-solid fa-file-signature"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold">Reset Status TTE Pengguna</h3>
+                                    <p class="text-xs stone-muted">Membatalkan status TTE (Tanda Tangan) pada jurnal bulan tertentu.</p>
+                                </div>
+                            </div>
+
+                            <form onsubmit="handleAdminResetTTE(event)" class="space-y-4 bg-[#f7f2e7] p-4 rounded-xl border border-[#e5dac7]">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold stone-muted mb-1">Pilih Bulan Reset</label>
+                                        <select id="resetTteMonth" class="stone-input w-full px-3 py-2 border rounded-lg text-sm" required>
+                                            <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option><option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold stone-muted mb-1">Buku Jurnal Pengguna</label>
+                                        <select id="resetTteTendik" class="stone-input w-full px-3 py-2 border rounded-lg text-sm" required>
+                                            <option value="">-- Pilih Pengguna --</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold stone-muted mb-1">Target TTE yang Direset</label>
+                                        <select id="resetTteTarget" class="stone-input w-full px-3 py-2 border rounded-lg text-sm" required>
+                                            <option value="ALL">Keduanya (Pegawai & Kepsek)</option>
+                                            <option value="TENDIK">Hanya Pegawai/Guru</option>
+                                            <option value="KS">Hanya Kepala Sekolah</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-[#9c6428] mb-1"><i class="fa-solid fa-lock mr-1"></i> Konfirmasi Password Admin</label>
+                                    <input type="password" id="resetTteAdminPass" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm" placeholder="Masukkan password akun Admin Anda">
+                                </div>
+                                <button type="submit" class="w-full bg-[#b4742d] hover:bg-[#9b6224] text-white font-semibold py-2.5 rounded-lg text-xs transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-rotate-left"></i> Eksekusi Reset TTE
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="stone-card p-6 rounded-xl border-[#dfb8ae] space-y-4 max-w-2xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-[#f6e4de] text-[#a84b36] rounded-lg flex items-center justify-center text-lg font-bold">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold">Reset Data Jurnal Pengguna</h3>
+                                    <p class="text-xs stone-muted">Menghapus entri jurnal berdasarkan bulan yang dipilih secara permanen.</p>
+                                </div>
+                            </div>
+
+                            <form onsubmit="handleAdminResetJournals(event)" class="space-y-4 bg-[#f8eee9] p-4 rounded-xl border border-[#ebd5ce]">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold stone-muted mb-1">Pilih Bulan Reset</label>
+                                        <select id="resetJrnMonth" class="stone-input w-full px-3 py-2 border rounded-lg text-sm" required>
+                                            <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option><option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold stone-muted mb-1">Target Pengguna</label>
+                                        <select id="resetJrnTendik" class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                                            <option value="">-- Semua Pengguna (Guru/Tendik) --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-[#a84b36] mb-1"><i class="fa-solid fa-lock mr-1"></i> Konfirmasi Password Admin</label>
+                                    <input type="password" id="resetJrnAdminPass" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm" placeholder="Masukkan password akun Admin Anda">
+                                </div>
+                                <button type="submit" class="w-full bg-[#b5523d] hover:bg-[#994230] text-white font-semibold py-2.5 rounded-lg text-xs transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Eksekusi Reset Jurnal
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="stone-card p-6 rounded-xl max-w-2xl space-y-4">
+                            <h3 class="text-base font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-key text-[var(--sage-primary)]"></i> Ubah Password Saya
+                            </h3>
+                            <form onsubmit="handleAdminChangePassword(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold stone-muted mb-1">Password Lama</label>
+                                    <input type="password" id="admOldPass" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold stone-muted mb-1">Password Baru</label>
+                                    <input type="password" id="admNewPass" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                                </div>
+                                <button type="submit" class="sage-btn text-white px-5 py-2.5 rounded-lg text-xs font-semibold shadow cursor-pointer">
+                                    Simpan Password Baru
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="stone-card p-6 rounded-xl max-w-2xl space-y-3">
+                            <h3 class="text-base font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info text-[var(--sage-primary)]"></i> Tentang Aplikasi
+                            </h3>
+                            <div class="space-y-2 text-xs stone-muted">
+                                <div class="flex justify-between py-1 border-b border-[#e5dfd4]"><span class="font-semibold">Nama Aplikasi:</span> <span>SiJURDIK</span></div>
+                                <div class="flex justify-between py-1 border-b border-[#e5dfd4]"><span class="font-semibold">Versi Aplikasi:</span> <span>3.0.1 (Build 2026)</span></div>
+                                <div class="flex justify-between py-1 border-b border-[#e5dfd4]"><span class="font-semibold">Pengembang:</span> <span>Agus Suprastyo &copy; 2026</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- KEPALA SEKOLAH PANEL -->
+            <div id="ksPanel" class="hidden space-y-6">
+                <div class="stone-card p-6 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <button onclick="openModal('modalTTD')" class="sage-btn text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-file-signature"></i> Upload TTD Saya</button>
+                        <div id="ksTTDPreview" class="text-xs stone-muted italic"></div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap md:flex-nowrap">
+                        <select id="ksFilterMonth" onchange="refreshKSData()" class="stone-input px-3 py-2 border rounded-lg text-sm">
+                            <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option><option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                        </select>
+                        <select id="ksFilterTendik" onchange="refreshKSData()" class="stone-input px-3 py-2 border rounded-lg text-sm"><option value="">-- Pilih Pegawai/Guru --</option></select>
+                        <button onclick="refreshKSData()" class="sage-btn text-white px-3 py-2 rounded-lg text-sm flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-magnifying-glass"></i> <span class="hidden sm:inline">Cari</span>
+                        </button>
+                        <button onclick="doKsTTE()" class="bg-[#4b7c63] hover:bg-[#3d6751] text-white px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 shadow transition cursor-pointer">
+                            <i class="fa-solid fa-signature"></i> <span>TTE Kepala Sekolah</span>
+                        </button>
+                        <button onclick="printReportKS()" class="bg-[#38423b] hover:bg-[#262d28] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition cursor-pointer"><i class="fa-solid fa-print"></i> Cetak PDF</button>
+                    </div>
+                </div>
+
+                <div class="stone-card px-6 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-[var(--sage-primary)]"></i> Status TTE Bulan Ini:
+                    </span>
+                    <div id="ksTTEStatusContainer" class="flex flex-wrap items-center gap-2 text-xs"></div>
+                </div>
+
+                <div class="stone-card p-6 rounded-xl">
+                    <h3 class="text-lg font-bold mb-4">Persetujuan Jurnal Pegawai / Guru</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="stone-head font-semibold">
+                                <tr>
+                                    <th class="p-2 border border-[#dfd8cc]">Nama (Role)</th>
+                                    <th class="p-2 border border-[#dfd8cc]">Tgl / Jam</th>
+                                    <th class="p-2 border border-[#dfd8cc]">Aktivitas / Materi</th>
+                                    <th class="p-2 border border-[#dfd8cc]">Kendala / Ket. Absen</th>
+                                    <th class="p-2 border border-[#dfd8cc]">Status / Catatan</th>
+                                    <th class="p-2 border border-[#dfd8cc] text-center">Aksi Verifikasi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ksJournalTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TENDIK PANEL -->
+            <div id="tendikPanel" class="hidden space-y-6">
+                <div class="stone-card p-6 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <button onclick="openModal('modalTTD')" class="sage-btn text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-file-signature"></i> Upload TTD Saya</button>
+                        <div id="tendikTTDPreview" class="text-xs stone-muted italic"></div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <select id="tendikFilterMonth" onchange="refreshTendikData()" class="stone-input px-3 py-2 border rounded-lg text-sm">
+                            <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option><option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                        </select>
+                        <button onclick="refreshTendikData()" class="sage-btn text-white px-3 py-2 rounded-lg text-sm flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-magnifying-glass"></i> <span class="hidden sm:inline">Cari</span>
+                        </button>
+                        <button onclick="doTendikTTE()" class="bg-[#5c7869] hover:bg-[#496154] text-white px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 shadow transition cursor-pointer">
+                            <i class="fa-solid fa-signature"></i> <span>TTE Bulanan (Tendik)</span>
+                        </button>
+                        <button onclick="printReportTendik()" class="bg-[#38423b] hover:bg-[#262d28] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition cursor-pointer"><i class="fa-solid fa-print"></i> Cetak PDF Bulanan</button>
+                    </div>
+                </div>
+
+                <div class="stone-card px-6 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-[var(--sage-primary)]"></i> Status TTE Saya Bulan Ini:
+                    </span>
+                    <div id="tendikTTEStatusContainer" class="flex flex-wrap items-center gap-2 text-xs"></div>
+                </div>
+
+                <div class="stone-card p-6 rounded-xl">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-[var(--sage-primary)]"></i> Entri Jurnal Harian (Tendik)</h3>
+                    <form id="journalForm" onsubmit="handleSaveJournal(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <input type="hidden" id="journalId">
+                        <input type="hidden" id="journalDocPhotoBase64">
+                        <div>
+                            <label class="block text-xs font-semibold stone-muted mb-1">Tanggal</label>
+                            <input type="date" id="jrnDate" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold stone-muted mb-1">Jam Kerja</label>
+                            <div class="flex items-center gap-1">
+                                <select id="jrnTimeStart" required class="stone-input w-1/2 px-2 py-2 border rounded-lg text-xs"></select>
+                                <span class="text-xs stone-muted font-bold">-</span>
+                                <select id="jrnTimeEnd" required class="stone-input w-1/2 px-2 py-2 border rounded-lg text-xs"></select>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold stone-muted mb-1">Uraian Aktivitas</label>
+                            <textarea id="jrnActivity" rows="3" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm" placeholder="Tuliskan uraian aktivitas..."></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold stone-muted mb-1">Kendala & Solusi</label>
+                            <input type="text" id="jrnIssue" class="stone-input w-full px-3 py-2 border rounded-lg text-sm" placeholder="Uraikan kendala dan solusi jika ada">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold stone-muted mb-1">Dokumentasi (Opsional - JPG/PNG)</label>
+                            <input type="file" id="jrnDocPhoto" accept="image/png, image/jpeg" class="w-full text-xs stone-muted">
+                            <div id="jrnDocPreview" class="mt-2 hidden">
+                                <img id="jrnDocImg" src="" alt="Preview Dokumentasi" class="h-16 w-auto object-cover rounded border border-[#dfd8cc]">
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 flex justify-end gap-2">
+                            <button type="button" onclick="resetJournalForm()" class="px-4 py-2 bg-[#e7e2d8] rounded-lg text-sm font-medium transition cursor-pointer">Batal</button>
+                            <button type="submit" class="px-4 py-2 sage-btn text-white rounded-lg text-sm font-medium cursor-pointer">Simpan Jurnal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="stone-card p-6 rounded-xl">
+                    <h3 class="text-lg font-bold mb-4">Riwayat Jurnal Harian</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="stone-head font-semibold">
+                                <tr><th class="p-2 border border-[#dfd8cc]">Tanggal</th><th class="p-2 border border-[#dfd8cc]">Jam</th><th class="p-2 border border-[#dfd8cc]">Uraian Aktivitas</th><th class="p-2 border border-[#dfd8cc]">Kendala & Solusi</th><th class="p-2 border border-[#dfd8cc]">Status / Catatan Kepsek</th><th class="p-2 border border-[#dfd8cc] text-center">Aksi</th></tr>
+                            </thead>
+                            <tbody id="tendikJournalTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GURU PANEL -->
+            <div id="guruPanel" class="hidden space-y-6">
+                <div class="stone-card p-6 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <button onclick="openModal('modalTTD')" class="sage-btn text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-file-signature"></i> Upload TTD Saya</button>
+                        <div id="guruTTDPreview" class="text-xs stone-muted italic"></div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <select id="guruFilterMonth" onchange="refreshGuruData()" class="stone-input px-3 py-2 border rounded-lg text-sm">
+                            <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option><option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                        </select>
+                        <button onclick="refreshGuruData()" class="sage-btn text-white px-3 py-2 rounded-lg text-sm flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-magnifying-glass"></i> <span class="hidden sm:inline">Cari</span>
+                        </button>
+                        <button onclick="doGuruTTE()" class="bg-[#5c7869] hover:bg-[#496154] text-white px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 shadow transition cursor-pointer">
+                            <i class="fa-solid fa-signature"></i> <span>TTE Bulanan (Guru)</span>
+                        </button>
+                        <button onclick="printReportGuru()" class="bg-[#38423b] hover:bg-[#262d28] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition cursor-pointer"><i class="fa-solid fa-print"></i> Cetak PDF (Landscape)</button>
+                    </div>
+                </div>
+
+                <div class="stone-card px-6 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-[var(--sage-primary)]"></i> Status TTE Saya Bulan Ini:
+                    </span>
+                    <div id="guruTTEStatusContainer" class="flex flex-wrap items-center gap-2 text-xs"></div>
+                </div>
+
+                <div class="stone-card p-6 rounded-xl">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-[var(--sage-primary)]"></i> Entri Jurnal Mengajar (Guru)</h3>
+                    <form id="journalGuruForm" onsubmit="handleSaveJournalGuru(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <input type="hidden" id="guruJournalId">
+                        <input type="hidden" id="guruJournalDocPhotoBase64">
+                        <div class="md:col-span-4 grid grid-cols-1 md:grid-cols-3 gap-4 stone-subtle p-3 rounded-lg border">
+                            <div>
+                                <label class="block text-xs font-semibold stone-muted mb-1">Kelas / Semester</label>
+                                <input type="text" id="jrnGuruKelas" placeholder="Contoh: 3 / 1" class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold stone-muted mb-1">Tahun Pelajaran</label>
+                                <input type="text" id="jrnGuruTapel" placeholder="Contoh: 2026/2027" class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold stone-muted mb-1">Kurikulum</label>
+                                <input type="text" id="jrnGuruKurikulum" placeholder="Contoh: Merdeka" class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold stone-muted mb-1">Tanggal</label>
+                            <input type="date" id="jrnGuruDate" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold stone-muted mb-1">Mata Pelajaran (Opsional)</label>
+                            <input type="text" id="jrnGuruMapel" placeholder="Kasih Simbol - jika Tema" class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold stone-muted mb-1">Materi</label>
+                            <input type="text" id="jrnGuruMateri" placeholder="Contoh: Matematika" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold stone-muted mb-1">Uraian Kegiatan</label>
+                            <textarea id="jrnGuruUraian" rows="3" required placeholder="Tuliskan rincian kegiatan..." class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold stone-muted mb-1">Keterangan (Siswa Tidak Masuk)</label>
+                            <textarea id="jrnGuruKet" rows="3" placeholder="Contoh: 1. Joko (A) 2. Reza (S)" class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold stone-muted mb-1">Dokumentasi (Opsional - JPG/PNG)</label>
+                            <input type="file" id="jrnGuruDocPhoto" accept="image/png, image/jpeg" class="w-full text-xs stone-muted">
+                            <div id="jrnGuruDocPreview" class="mt-2 hidden">
+                                <img id="jrnGuruDocImg" src="" alt="Preview Dokumentasi" class="h-16 w-auto object-cover rounded border border-[#dfd8cc]">
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 flex justify-end gap-2">
+                            <button type="button" onclick="resetGuruJournalForm()" class="px-4 py-2 bg-[#e7e2d8] rounded-lg text-sm font-medium transition cursor-pointer">Batal</button>
+                            <button type="submit" class="px-4 py-2 sage-btn text-white rounded-lg text-sm font-medium cursor-pointer">Simpan Jurnal Guru</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="stone-card p-6 rounded-xl">
+                    <h3 class="text-lg font-bold mb-4">Riwayat Jurnal Guru</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="stone-head font-semibold">
+                                <tr><th class="p-2 border border-[#dfd8cc]">Tanggal</th><th class="p-2 border border-[#dfd8cc]">Mapel & Materi</th><th class="p-2 border border-[#dfd8cc]">Uraian Kegiatan</th><th class="p-2 border border-[#dfd8cc]">Siswa Absen</th><th class="p-2 border border-[#dfd8cc]">Status / Catatan</th><th class="p-2 border border-[#dfd8cc] text-center">Aksi</th></tr>
+                            </thead>
+                            <tbody id="guruJournalTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="fixed bottom-3 right-4 z-40 pointer-events-none">
+            <div class="bg-[#2c3831]/85 backdrop-blur-md text-[#f3efe7]/90 px-3.5 py-1.5 rounded-full text-[10px] shadow-lg border border-[#e6dfd5]/15 flex items-center gap-2 pointer-events-auto">
+                <i class="fa-solid fa-code text-[#a8c4b4]"></i>
+                <span><b>SiJURDIK</b> v3.0.1 &bull; Dev: Agus Suprastyo &copy; 2026</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODALS -->
+    <div id="modalEditUser" class="fixed inset-0 bg-[#232924]/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="stone-card modal-pop rounded-xl shadow-lg max-w-md w-full p-6 space-y-4">
+            <h3 class="font-bold text-lg">Edit Data Pengguna</h3>
+            <form onsubmit="handleSaveEditUser(event)" class="space-y-3">
+                <input type="hidden" id="editUsrId">
+                <div><label class="block text-xs stone-muted mb-1">Nama Lengkap</label><input type="text" id="editUsrName" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                <div><label class="block text-xs stone-muted mb-1">NIP</label><input type="text" id="editUsrNip" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                <div><label class="block text-xs stone-muted mb-1">Jabatan</label><input type="text" id="editUsrJabatan" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                <div>
+                    <label class="block text-xs stone-muted mb-1">Role</label>
+                    <select id="editUsrRole" class="stone-input w-full px-3 py-2 border rounded-lg text-sm">
+                        <option value="Tendik">Tendik</option>
+                        <option value="Guru">Guru</option>
+                        <option value="Kepala Sekolah">Kepala Sekolah</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+                <div><label class="block text-xs stone-muted mb-1">Username Login</label><input type="text" id="editUsrUsername" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modalEditUser')" class="px-4 py-2 text-xs font-semibold bg-[#e7e2d8] rounded-lg cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold sage-btn text-white rounded-lg cursor-pointer">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalPassword" class="fixed inset-0 bg-[#232924]/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="stone-card modal-pop rounded-xl shadow-lg max-w-sm w-full p-6 space-y-4">
+            <h3 class="font-bold text-lg">Ubah Password</h3>
+            <form onsubmit="handleChangePassword(event)" class="space-y-3">
+                <div><label class="block text-xs stone-muted mb-1">Password Baru</label><input type="password" id="newPassword" required class="stone-input w-full px-3 py-2 border rounded-lg text-sm"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modalPassword')" class="px-3 py-1.5 text-xs font-semibold bg-[#e7e2d8] rounded-lg cursor-pointer">Batal</button>
+                    <button type="submit" class="px-3 py-1.5 text-xs font-semibold sage-btn text-white rounded-lg cursor-pointer">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalTTD" class="fixed inset-0 bg-[#232924]/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="stone-card modal-pop rounded-xl shadow-lg max-w-sm w-full p-6 space-y-4">
+            <h3 class="font-bold text-lg">Upload Scan TTD</h3>
+            <form onsubmit="handleUploadTTD(event)" class="space-y-3">
+                <div><label class="block text-xs stone-muted mb-1">Pilih File (JPG/PNG)</label><input type="file" id="ttdFileInput" accept="image/png, image/jpeg" required class="w-full text-xs stone-muted"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modalTTD')" class="px-3 py-1.5 text-xs font-semibold bg-[#e7e2d8] rounded-lg cursor-pointer">Batal</button>
+                    <button type="submit" class="px-3 py-1.5 text-xs font-semibold sage-btn text-white rounded-lg cursor-pointer">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalRejectNote" class="fixed inset-0 bg-[#232924]/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="stone-card modal-pop rounded-xl shadow-lg max-w-md w-full p-6 space-y-4">
+            <h3 class="font-bold text-lg flex items-center gap-2 text-[#a84b36]">
+                <i class="fa-solid fa-circle-exclamation"></i> Alasan Penolakan Jurnal
+            </h3>
+            <p class="text-xs stone-muted">Berikan catatan perbaikan agar Tendik/Guru dapat memperbaiki jurnal ini.</p>
+            <form onsubmit="handleConfirmReject(event)" class="space-y-3">
+                <input type="hidden" id="rejectJournalId">
+                <div>
+                    <label class="block text-xs font-semibold stone-muted mb-1">Catatan / Alasan</label>
+                    <textarea id="rejectNoteText" required rows="3" class="stone-input w-full px-3 py-2 border rounded-lg text-sm" placeholder="Masukkan alasan penolakan..."></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modalRejectNote')" class="px-4 py-2 text-xs font-semibold bg-[#e7e2d8] rounded-lg cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#b5523d] hover:bg-[#994230] text-white rounded-lg shadow cursor-pointer">Kirim Penolakan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalPhotoPreview" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-[110] p-4">
+        <div class="relative max-w-3xl w-full flex flex-col items-center modal-pop">
+            <div class="absolute -top-12 right-0 flex gap-5">
+                <a id="downloadPhotoBtn" href="#" download="Dokumentasi.jpg" class="text-white hover:text-[#b7cec0] text-3xl font-bold transition" title="Simpan Gambar">
+                    <i class="fa-solid fa-download"></i>
+                </a>
+                <button type="button" onclick="closeModal('modalPhotoPreview')" class="text-white hover:text-[#e08b78] text-3xl font-bold transition cursor-pointer" title="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <img id="previewModalImg" src="" alt="Bukti Kegiatan" class="max-h-[85vh] object-contain rounded-lg shadow-2xl bg-white mt-2">
+        </div>
+    </div>
+
+    <!-- PRINT AREAS (TIDAK DIUBAH) -->
+    <div id="printAreaTendik" class="printArea hidden text-black p-8">
+        <div class="text-center mb-3">
+            <img id="prtSchoolKop" src="" alt="KOP Surat Sekolah" class="w-full max-h-28 object-contain mx-auto hidden">
+            <div id="prtDefaultHeader" class="text-center font-bold uppercase text-sm border-b-2 border-black pb-2 mb-2">
+                <div id="prtHeaderSchoolName">SDN REJOMULYO</div>
+                <div class="text-xs font-normal normal-case italic" id="prtHeaderSchoolAddress">Alamat Sekolah</div>
+            </div>
+        </div>
+        <div class="text-center font-bold uppercase mb-4 text-xs leading-tight">
+            <div>JURNAL KEGIATAN TENAGA KEPENDIDIKAN</div>
+            <div>BULAN : <span id="prtMonthYear">AGUSTUS 2026</span></div>
+        </div>
+        <table class="w-full text-xs mb-3 border-collapse">
+            <tr><td class="w-20 py-0.5">Nama</td><td class="w-4 text-center py-0.5">:</td><td id="prtTendikName" class="py-0.5">-</td></tr>
+            <tr><td class="w-20 py-0.5">NIP</td><td class="w-4 text-center py-0.5">:</td><td id="prtTendikNip" class="py-0.5">-</td></tr>
+            <tr><td class="w-20 py-0.5">Jabatan</td><td class="w-4 text-center py-0.5">:</td><td id="prtTendikJabatan" class="py-0.5">-</td></tr>
+        </table>
+        <table class="w-full text-left text-xs border-collapse border border-black mb-4">
+            <thead>
+                <tr class="bg-[#e5e7eb] border-b border-black text-center font-bold">
+                    <th class="p-1.5 border border-black w-7 text-center">No</th>
+                    <th class="p-1.5 border border-black w-32 text-center">Hari /<br>Tanggal</th>
+                    <th class="p-1.5 border border-black w-20 text-center">Waktu</th>
+                    <th class="p-1.5 border border-black text-center">Uraian Aktivitas</th>
+                    <th class="p-1.5 border border-black text-center">Kendala & Solusi</th>
+                    <th class="p-1.5 border border-black w-20 text-center">Dokumentasi</th>
+                    <th class="p-1.5 border border-black w-20 text-center">Status</th>
+                </tr>
+            </thead>
+            <tbody id="prtTableBody"></tbody>
+        </table>
+        <table class="w-full text-center text-xs border-collapse signature-table">
+            <tr>
+                <td class="w-1/2 align-bottom pb-1"><br>Kepala <span id="prtSignSchoolName">SDN Rejomulyo</span></td>
+                <td class="w-1/2 align-bottom pb-1"><span id="prtCetakDate">Kota Madiun, 8 Agustus 2026</span><br>Tenaga Kependidikan</td>
+            </tr>
+            <tr>
+                <td class="w-1/2 align-middle h-20 relative">
+                    <div class="h-20 flex items-center justify-center relative">
+                        <img id="prtKsStempel" src="" class="absolute hidden" style="width: 5cm !important; height: 5cm !important; object-fit: contain; opacity: 0.85; z-index: 10; transform: translateX(-35%); mix-blend-mode: multiply; pointer-events: none; border-radius: 50%;">
+                        <img id="prtKsTTD" src="" class="hidden relative" style="height: 60px !important; width: auto !important; max-width: 140px; object-fit: contain; z-index: 1;">
+                    </div>
+                </td>
+                <td class="w-1/2 align-middle h-20">
+                    <div class="h-20 flex items-center justify-center">
+                        <img id="prtTendikTTD" src="" class="hidden" style="height: 60px !important; width: auto !important; max-width: 140px; object-fit: contain;">
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="w-1/2 align-top"><span id="prtKsNameSign" class="font-normal text-black block">-</span></td>
+                <td class="w-1/2 align-top"><span id="prtTendikNameSign" class="font-normal text-black block">-</span></td>
+            </tr>
+            <tr>
+                <td class="w-1/2 align-top"><span id="prtKsNipSign" class="font-normal text-black block">NIP -</span></td>
+                <td class="w-1/2 align-top"><span id="prtTendikNipSign" class="font-normal text-black block">NIP -</span></td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="printAreaGuru" class="printArea hidden text-black p-4" style="font-size: 11px;">
+        <div class="text-center font-bold uppercase mb-6 text-sm leading-tight"><div>JURNAL KEGIATAN GURU</div></div>
+        <div class="flex justify-between items-start mb-4">
+            <div>
+                <table class="border-collapse">
+                    <tr><td class="w-28 py-0.5">Sekolah</td><td class="w-4 text-center">:</td><td class="py-0.5 font-semibold" id="prtGuruSchoolName">SDN Rejomulyo</td></tr>
+                    <tr><td class="w-28 py-0.5">Kelas/ Semester</td><td class="w-4 text-center">:</td><td class="py-0.5" id="prtGuruValKelas">-</td></tr>
+                    <tr><td class="w-28 py-0.5">Bulan</td><td class="w-4 text-center">:</td><td class="py-0.5 font-semibold" id="prtGuruValBulan">-</td></tr>
+                    <tr><td class="w-28 py-0.5">Tahun Pelajaran</td><td class="w-4 text-center">:</td><td class="py-0.5" id="prtGuruValTapel">-</td></tr>
+                </table>
+            </div>
+            <div>
+                <table class="border-collapse">
+                    <tr><td class="w-28 py-0.5">Kurikulum</td><td class="w-4 text-center">:</td><td class="py-0.5" id="prtGuruValKurikulum">-</td></tr>
+                    <tr><td class="w-28 py-0.5">Nama Guru</td><td class="w-4 text-center">:</td><td class="py-0.5 font-semibold" id="prtGuruValName">-</td></tr>
+                    <tr><td class="w-28 py-0.5">NIP</td><td class="w-4 text-center">:</td><td class="py-0.5" id="prtGuruValNip">-</td></tr>
+                </table>
+            </div>
+        </div>
+        <table class="w-full text-left border-collapse border border-black mb-4">
+            <thead>
+                <tr class="bg-gray-100 border-b border-black text-center font-bold">
+                    <th class="p-1.5 border border-black w-8 text-center uppercase">No</th>
+                    <th class="p-1.5 border border-black w-28 text-center uppercase">Hari /<br>Tanggal</th>
+                    <th class="p-1.5 border border-black w-32 text-center uppercase">Mata Pelajaran</th>
+                    <th class="p-1.5 border border-black w-32 text-center uppercase">Materi</th>
+                    <th class="p-1.5 border border-black text-center uppercase">Uraian Kegiatan</th>
+                    <th class="p-1.5 border border-black w-24 text-center uppercase">Dokumentasi</th>
+                    <th class="p-1.5 border border-black w-32 text-center uppercase">Keterangan<br><span class="font-normal text-[10px]">(Siswa tidak masuk)</span></th>
+                </tr>
+            </thead>
+            <tbody id="prtGuruTableBody"></tbody>
+        </table>
+        <table class="w-full text-center border-collapse signature-table mt-8">
+            <tr>
+                <td class="w-1/2 align-bottom pb-1">Mengetahui,<br>Kepala <span id="prtGuruSignSchoolName">SDN Rejomulyo</span></td>
+                <td class="w-1/2 align-bottom pb-1"><span id="prtGuruCetakDate">Madiun, 17 Juli 2026</span><br>Guru Kelas</td>
+            </tr>
+            <tr>
+                <td class="w-1/2 align-middle h-24 relative">
+                    <div class="h-24 flex items-center justify-center relative">
+                        <img id="prtGuruKsStempel" src="" class="absolute hidden" style="width: 5cm !important; height: 5cm !important; object-fit: contain; opacity: 0.85; z-index: 10; transform: translateX(-35%); mix-blend-mode: multiply; pointer-events: none; border-radius: 50%;">
+                        <img id="prtGuruKsTTD" src="" class="hidden relative" style="height: 75px !important; width: auto !important; max-width: 160px; object-fit: contain; z-index: 1;">
+                    </div>
+                </td>
+                <td class="w-1/2 align-middle h-24">
+                    <div class="h-24 flex items-center justify-center">
+                        <img id="prtGuruTTD" src="" class="hidden" style="height: 75px !important; width: auto !important; max-width: 160px; object-fit: contain;">
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="w-1/2 align-top"><span id="prtGuruKsNameSign" class="font-normal text-black block">-</span></td>
+                <td class="w-1/2 align-top"><span id="prtGuruNameSign" class="font-normal text-black block">-</span></td>
+            </tr>
+            <tr>
+                <td class="w-1/2 align-top"><span id="prtGuruKsNipSign" class="font-normal text-black block">NIP -</span></td>
+                <td class="w-1/2 align-top"><span id="prtGuruNipSign" class="font-normal text-black block">NIP -</span></td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        let globalUsers = [];
+        let globalJournals = [];
+        let currentSchoolSettings = {};
+        let selectedThemeDraft = 'sage-stone';
+        let inactivityTimer;
+
+        const THEME_LABELS = {
+            'sage-stone': 'Sage & Warm Stone',
+            'ocean-slate': 'Ocean Slate',
+            'forest-emerald': 'Forest Emerald',
+            'warm-terracotta': 'Warm Terracotta',
+            'graphite-minimal': 'Graphite Minimal'
+        };
+
+        function applyThemePreset(themeKey) {
+            const key = THEME_LABELS[themeKey] ? themeKey : 'sage-stone';
+            document.documentElement.setAttribute('data-theme', key);
+            localStorage.setItem('gas_ejr_theme_preset', key);
+            selectedThemeDraft = key;
+
+            const badge = document.getElementById('activeThemeBadge');
+            if (badge) badge.textContent = `Aktif: ${THEME_LABELS[key]}`;
+
+            document.querySelectorAll('.theme-card-btn').forEach(btn => {
+                const active = btn.dataset.themeKey === key;
+                btn.classList.toggle('border-[var(--sage-primary)]', active);
+                btn.classList.toggle('ring-2', active);
+                btn.classList.toggle('ring-[var(--sage-primary)]/30', active);
+                btn.classList.toggle('border-[var(--stone-border)]', !active);
+            });
+        }
+
+        function selectThemeCard(themeKey) {
+            applyThemePreset(themeKey);
+        }
+
+        function saveGlobalTheme() {
+            const key = selectedThemeDraft || 'sage-stone';
+            applyThemePreset(key);
+            showLoading(true);
+            google.script.run
+                .withSuccessHandler(res => {
+                    showLoading(false);
+                    if (res && res.success === false) {
+                        showAlert("Gagal Menyimpan", res.message || "Tidak dapat menyimpan tema global.", "warning");
+                    } else {
+                        currentSchoolSettings.theme = key;
+                        showAlert("Tema Diterapkan", `Tema "${THEME_LABELS[key]}" aktif untuk semua pengguna.`, "success");
+                    }
+                })
+                .withFailureHandler(() => {
+                    showLoading(false);
+                    showAlert("Tema Lokal Aktif", `Tema "${THEME_LABELS[key]}" aktif di perangkat ini. Tambahkan fungsi saveSchoolTheme() di Code.gs agar tersinkron ke semua user.`, "warning");
+                })
+                .saveSchoolTheme(key);
+        }
+
+        function applyThemeMode(mode) {
+            const isDark = mode === 'dark';
+            document.documentElement.classList.toggle('dark-mode', isDark);
+            const icon = document.getElementById('themeToggleIcon');
+            const label = document.getElementById('themeToggleLabel');
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun text-[#f3d18a]' : 'fa-solid fa-moon text-[#e8dfc8]';
+            if (label) label.textContent = isDark ? 'Light' : 'Dark';
+        }
+
+        function toggleThemeMode() {
+            const current = localStorage.getItem('gas_ejr_theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('gas_ejr_theme', next);
+            applyThemeMode(next);
+        }
+
+        function showLoading(show) {
+            document.getElementById('loadingOverlay').classList.toggle('hidden', !show);
+        }
+
+        function setPrintOrientation(isLandscape) {
+            const style = document.getElementById('pageOrientation');
+            style.innerHTML = isLandscape
+                ? '@page { size: A4 landscape; margin: 30mm 10mm 15mm 10mm; }'
+                : '@page { size: A4 portrait; margin: 30mm 10mm 15mm 10mm; }';
+        }
+
+        window.addEventListener('afterprint', () => {
+            document.getElementById('printAreaTendik').classList.add('hidden', 'hidden-print');
+            document.getElementById('printAreaGuru').classList.add('hidden', 'hidden-print');
+            document.title = 'Aplikasi SiJURDIK';
+        });
+
+        let onAlertCloseCallback = null;
+
+        function showAlert(title, message, type = 'info', onClose = null) {
+            document.getElementById('alertTitle').textContent = title;
+            document.getElementById('alertMessage').textContent = message;
+            const container = document.getElementById('alertIconContainer');
+            const icon = document.getElementById('alertIcon');
+            onAlertCloseCallback = onClose;
+
+            if (type === 'success') {
+                container.className = "w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl bg-[#e3eee7] text-[#3c634d]";
+                icon.className = "fa-solid fa-circle-check";
+            } else if (type === 'warning') {
+                container.className = "w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl bg-[#f5eadc] text-[#9c6428]";
+                icon.className = "fa-solid fa-triangle-exclamation";
+            } else if (type === 'error') {
+                container.className = "w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl bg-[#f6e4de] text-[#a84b36]";
+                icon.className = "fa-solid fa-circle-xmark";
+            } else {
+                container.className = "w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl bg-[#e6ede8] text-[#456152]";
+                icon.className = "fa-solid fa-circle-info";
+            }
+            document.getElementById('customAlertModal').classList.replace('hidden', 'flex');
+        }
+
+        function closeCustomAlert() {
+            document.getElementById('customAlertModal').classList.replace('flex', 'hidden');
+            if (onAlertCloseCallback) {
+                onAlertCloseCallback();
+                onAlertCloseCallback = null;
+            }
+        }
+
+        function compressImage(file, maxWidth, maxHeight, quality, mimeType, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height) {
+                        if (width > maxWidth) { height = Math.round((height * maxWidth) / width); width = maxWidth; }
+                    } else {
+                        if (height > maxHeight) { width = Math.round((width * maxHeight) / height); height = maxHeight; }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    if (mimeType === 'image/png') {
+                        ctx.clearRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        callback(canvas.toDataURL('image/png'));
+                    } else {
+                        ctx.fillStyle = "#FFFFFF";
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        callback(canvas.toDataURL(mimeType || 'image/jpeg', quality));
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimer);
+            if (getSession()) {
+                inactivityTimer = setTimeout(() => {
+                    showAlert("Sesi Berakhir", "Sesi Anda telah berakhir karena tidak ada aktivitas selama 30 menit.", "warning", logout);
+                }, 30 * 60 * 1000);
+            }
+        }
+        ['click', 'mousemove', 'keypress', 'scroll'].forEach(evt => window.addEventListener(evt, resetInactivityTimer));
+
+        function getSession() { return JSON.parse(localStorage.getItem('gas_ejr_session')); }
+        function setSession(data) { localStorage.setItem('gas_ejr_session', JSON.stringify(data)); }
+        function clearSession() { localStorage.removeItem('gas_ejr_session'); }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyThemeMode(localStorage.getItem('gas_ejr_theme') || 'light');
+            applyThemePreset(localStorage.getItem('gas_ejr_theme_preset') || 'sage-stone');
+            initYearDropdown();
+            initTimeDropdowns();
+            loadInitialSettings();
+        });
+
+        function initTimeDropdowns() {
+            const startSel = document.getElementById('jrnTimeStart');
+            const endSel = document.getElementById('jrnTimeEnd');
+            const times = [];
+            for (let h = 1; h <= 24; h++) {
+                const hh = String(h).padStart(2, '0');
+                times.push(`${hh}:00`);
+                if (h < 18) times.push(`${hh}:30`);
+            }
+            const optsHtml = times.map(t => `<option value="${t}">${t}</option>`).join('');
+            startSel.innerHTML = optsHtml;
+            endSel.innerHTML = optsHtml;
+            startSel.value = '07:00';
+            endSel.value = '15:30';
+        }
+
+        function initYearDropdown() {
+            const select = document.getElementById('loginYear');
+            for (let y = 2026; y <= 2035; y++) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = `Tahun ${y}`;
+                select.appendChild(opt);
+            }
+        }
+
+        function loadInitialSettings() {
+            showLoading(true);
+            google.script.run.withSuccessHandler(res => {
+                showLoading(false);
+                if (res && res.settings) {
+                    currentSchoolSettings = res.settings;
+                    if (res.settings.theme) {
+                        applyThemePreset(res.settings.theme);
+                    }
+                    if (res.settings.logo) {
+                        document.getElementById('loginLogo').src = res.settings.logo;
+                        document.getElementById('navLogo').src = res.settings.logo;
+                    }
+                    if (res.settings.kop) {
+                        document.getElementById('prtSchoolKop').src = res.settings.kop;
+                        document.getElementById('prtSchoolKop').classList.remove('hidden');
+                        document.getElementById('prtDefaultHeader').classList.add('hidden');
+                    } else {
+                        document.getElementById('prtSchoolKop').classList.add('hidden');
+                        document.getElementById('prtDefaultHeader').classList.remove('hidden');
+                    }
+                    if (res.settings.schoolName) {
+                        document.getElementById('loginSchoolName').textContent = res.settings.schoolName;
+                        document.getElementById('navSchoolName').textContent = res.settings.schoolName;
+                        document.getElementById('dashSchoolNameText').textContent = res.settings.schoolName;
+                        document.getElementById('cfgSchoolName').value = res.settings.schoolName;
+                        document.getElementById('prtHeaderSchoolName').textContent = res.settings.schoolName;
+                        document.getElementById('prtSignSchoolName').textContent = res.settings.schoolName;
+                        document.getElementById('prtGuruSchoolName').textContent = res.settings.schoolName;
+                        document.getElementById('prtGuruSignSchoolName').textContent = res.settings.schoolName;
+                    }
+                    if (res.settings.schoolAddress) {
+                        document.getElementById('cfgSchoolAddress').value = res.settings.schoolAddress;
+                        document.getElementById('prtHeaderSchoolAddress').textContent = res.settings.schoolAddress;
+                    }
+                }
+                const session = getSession();
+                if (session) checkAppSession(session);
+            }).getAppData();
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            input.type = input.type === "password" ? "text" : "password";
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUsername').value.trim();
+            const p = document.getElementById('loginPassword').value;
+            const y = document.getElementById('loginYear').value;
+            showLoading(true);
+            google.script.run.withSuccessHandler(user => {
+                showLoading(false);
+                if (user) {
+                    const session = { user: user, year: y };
+                    setSession(session);
+                    checkAppSession(session);
+                } else {
+                    showAlert("Gagal Masuk", "Username atau Password yang Anda masukkan tidak sesuai.", "error");
+                }
+            }).loginUser(u, p);
+        }
+
+        function checkAppSession(session) {
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('appView').classList.remove('hidden');
+            document.getElementById('navUserInfo').textContent = `${session.user.name} | ${session.user.jabatan} (${session.year})`;
+            renderDashboard(session.user.role);
+            resetInactivityTimer();
+        }
+
+        function logout() {
+            clearSession();
+            clearTimeout(inactivityTimer);
+            document.getElementById('appView').classList.add('hidden');
+            document.getElementById('loginView').classList.remove('hidden');
+        }
+
+        function renderDashboard(role) {
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('ksPanel').classList.add('hidden');
+            document.getElementById('tendikPanel').classList.add('hidden');
+            document.getElementById('guruPanel').classList.add('hidden');
+
+            if (role === 'Admin') {
+                document.getElementById('adminPanel').classList.remove('hidden');
+                switchAdminTab('dashboard');
+                refreshAdminUsers();
+            } else if (role === 'Kepala Sekolah') {
+                document.getElementById('ksPanel').classList.remove('hidden');
+                refreshKSData();
+            } else if (role === 'Tendik') {
+                document.getElementById('tendikPanel').classList.remove('hidden');
+                refreshTendikData();
+            } else if (role === 'Guru') {
+                document.getElementById('guruPanel').classList.remove('hidden');
+                refreshGuruData();
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.admin-tab-btn').forEach(el => {
+                el.classList.remove('bg-sage-active', 'text-white', 'shadow-xs');
+            });
+
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-tab-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-sage-active', 'text-white', 'shadow-xs');
+            }
+
+            if (tabName === 'dashboard') loadAdminDashboardStats();
+            if (tabName === 'tema') applyThemePreset(currentSchoolSettings.theme || localStorage.getItem('gas_ejr_theme_preset') || 'sage-stone');
+        }
+
+        function loadAdminDashboardStats() {
+            showLoading(true);
+            google.script.run.withSuccessHandler(stats => {
+                showLoading(false);
+                document.getElementById('dashTotalKepsek').textContent = stats.totalKepsek;
+                document.getElementById('dashTotalTendik').textContent = stats.totalTendik;
+                const tbody = document.getElementById('dashTendikProgressBody');
+                let htmlContent = '';
+                if (stats.tendikProgress.length === 0) {
+                    htmlContent = `<tr><td colspan="6" class="p-4 text-center italic stone-muted">Belum ada data Pengguna terdaftar.</td></tr>`;
+                } else {
+                    stats.tendikProgress.forEach(t => {
+                        const roleColor = t.role === 'Guru' ? 'bg-[#e5ece8] text-[#3d5c4c]' : 'bg-[#ece6db] text-[#6d593e]';
+                        htmlContent += `
+                            <tr class="border-b border-[#e5dfd4]">
+                                <td class="p-2.5 border border-[#dfd8cc]"><b>${t.name}</b><br><span class="stone-muted text-[10px]">${t.nip}</span></td>
+                                <td class="p-2.5 border border-[#dfd8cc]"><span class="px-2 py-0.5 text-[10px] rounded font-bold ${roleColor}">${t.role}</span><br>${t.jabatan}</td>
+                                <td class="p-2.5 border border-[#dfd8cc] text-center font-semibold">${t.totalJournals}</td>
+                                <td class="p-2.5 border border-[#dfd8cc] text-center text-[#3c634d] font-bold">${t.approved}</td>
+                                <td class="p-2.5 border border-[#dfd8cc] text-center text-[#9c6428] font-bold">${t.pending + t.rejected}</td>
+                                <td class="p-2.5 border border-[#dfd8cc]">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-full bg-[#e3ddd2] rounded-full h-2 overflow-hidden">
+                                            <div class="bg-[var(--sage-primary)] h-2 rounded-full transition-all duration-300" style="width: ${t.percentage}%"></div>
+                                        </div>
+                                        <span class="text-[10px] font-bold">${t.percentage}%</span>
+                                    </div>
+                                </td>
+                            </tr>`;
+                    });
+                }
+                tbody.innerHTML = htmlContent;
+            }).getAdminDashboardStats();
+        }
+
+        function refreshAdminUsers() {
+            showLoading(true);
+            google.script.run.withSuccessHandler(users => {
+                showLoading(false);
+                globalUsers = users;
+                const tbody = document.getElementById('usersTableBody');
+                let tbodyHtml = '';
+                let resetTendikHtml = '<option value="">-- Semua Pengguna (Guru/Tendik) --</option>';
+                let resetTteHtml = '<option value="">-- Pilih Pengguna --</option>';
+                users.forEach(u => {
+                    if (u.role === 'Tendik' || u.role === 'Guru') {
+                        resetTendikHtml += `<option value="${u.id}">${u.name} (${u.role})</option>`;
+                        resetTteHtml += `<option value="${u.id}">${u.name} (${u.role})</option>`;
+                    }
+                    const roleColor = u.role === 'Admin' ? 'bg-[#e7e2ea] text-[#564663]' : (u.role === 'Guru' ? 'bg-[#e5ece8] text-[#3d5c4c]' : 'bg-[#ece6db] text-[#6d593e]');
+                    tbodyHtml += `
+                        <tr class="border-b border-[#e5dfd4]">
+                            <td class="p-2 border border-[#dfd8cc]"><b>${u.name}</b><br><span class="stone-muted">${u.nip}</span></td>
+                            <td class="p-2 border border-[#dfd8cc]">${u.jabatan}</td>
+                            <td class="p-2 border border-[#dfd8cc]"><span class="px-2 py-0.5 text-[10px] rounded font-bold ${roleColor}">${u.role}</span></td>
+                            <td class="p-2 border border-[#dfd8cc]">${u.username}</td>
+                            <td class="p-2 border border-[#dfd8cc] text-center space-x-2">
+                                <button onclick="openEditUserModal('${u.id}')" class="text-xs text-[var(--sage-primary)] hover:underline cursor-pointer"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                                <button onclick="openResetPassModal('${u.id}')" class="text-xs text-[#b4742d] hover:underline cursor-pointer"><i class="fa-solid fa-key"></i> Reset Pass</button>
+                                ${u.role !== 'Admin' ? `<button onclick="openDeleteUserModal('${u.id}')" class="text-xs text-[#c7644f] hover:underline cursor-pointer"><i class="fa-solid fa-trash"></i> Hapus</button>` : ''}
+                            </td>
+                        </tr>`;
+                });
+                document.getElementById('resetJrnTendik').innerHTML = resetTendikHtml;
+                document.getElementById('resetTteTendik').innerHTML = resetTteHtml;
+                tbody.innerHTML = tbodyHtml;
+            }).getUsersList();
+        }
+
+        function openResetPassModal(userId) {
+            const u = globalUsers.find(x => x.id === userId);
+            if (u) {
+                document.getElementById('resetTargetUserId').value = u.id;
+                document.getElementById('resetTargetName').textContent = u.name;
+                document.getElementById('resetNewPassInput').value = '';
+                openModal('modalResetPassUser');
+            }
+        }
+
+        function handleConfirmResetPassUser(e) {
+            e.preventDefault();
+            const id = document.getElementById('resetTargetUserId').value;
+            const newPass = document.getElementById('resetNewPassInput').value;
+            showLoading(true);
+            google.script.run.withSuccessHandler(() => {
+                showLoading(false);
+                closeModal('modalResetPassUser');
+                showAlert("Password Direset", "Password pengguna berhasil diperbarui.", "success");
+            }).resetUserPassword(id, newPass);
+        }
+
+        function openDeleteUserModal(userId) {
+            const u = globalUsers.find(x => x.id === userId);
+            if (u) {
+                document.getElementById('delTargetUserId').value = u.id;
+                document.getElementById('delTargetName').textContent = u.name;
+                openModal('modalConfirmDeleteUser');
+            }
+        }
+
+        function handleConfirmDeleteUser() {
+            const id = document.getElementById('delTargetUserId').value;
+            showLoading(true);
+            google.script.run.withSuccessHandler(() => {
+                showLoading(false);
+                closeModal('modalConfirmDeleteUser');
+                showAlert("Pengguna Dihapus", "Akun pengguna telah berhasil dihapus.", "success");
+                refreshAdminUsers();
+            }).deleteUser(id);
+        }
+
+        function handleAdminResetTTE(e) {
+            e.preventDefault();
+            const session = getSession();
+            const month = document.getElementById('resetTteMonth').value;
+            const tendikId = document.getElementById('resetTteTendik').value;
+            const targetType = document.getElementById('resetTteTarget').value;
+            const adminPass = document.getElementById('resetTteAdminPass').value;
+            showLoading(true);
+            google.script.run.withSuccessHandler(res => {
+                showLoading(false);
+                if (res.success) { showAlert("Reset TTE Berhasil", res.message, "success"); document.getElementById('resetTteAdminPass').value = ''; }
+                else { showAlert("Gagal Reset TTE", res.message, "error"); }
+            }).resetTTEByAdmin(session.user.id, adminPass, month, tendikId, session.year, targetType);
+        }
+
+        function handleAdminResetJournals(e) {
+            e.preventDefault();
+            const session = getSession();
+            const month = document.getElementById('resetJrnMonth').value;
+            const tendikId = document.getElementById('resetJrnTendik').value;
+            const adminPass = document.getElementById('resetJrnAdminPass').value;
+            showLoading(true);
+            google.script.run.withSuccessHandler(res => {
+                showLoading(false);
+                if (res.success) { showAlert("Reset Berhasil", res.message, "success"); document.getElementById('resetJrnAdminPass').value = ''; }
+                else { showAlert("Gagal Reset", res.message, "error"); }
+            }).resetJournalsByAdmin(session.user.id, adminPass, month, tendikId);
+        }
+
+        function handleSaveSettings(e) {
+            e.preventDefault();
+            const name = document.getElementById('cfgSchoolName').value;
+            const address = document.getElementById('cfgSchoolAddress').value;
+            const logoFile = document.getElementById('cfgSchoolLogo').files[0];
+            const kopFile = document.getElementById('cfgSchoolKop').files[0];
+            const stempelFile = document.getElementById('cfgSchoolStempel').files[0];
+            showLoading(true);
+            const compressAsync = (file, w, h, q, type) => new Promise(resolve => {
+                if (!file) resolve(null);
+                else compressImage(file, w, h, q, type, resolve);
+            });
+            Promise.all([
+                compressAsync(logoFile, 200, 200, 1.0, 'image/png'),
+                compressAsync(kopFile, 800, 300, 0.7, 'image/jpeg'),
+                compressAsync(stempelFile, 400, 400, 1.0, 'image/png')
+            ]).then(([resLogo, resKop, resStempel]) => {
+                google.script.run.withSuccessHandler(() => {
+                    showLoading(false);
+                    document.getElementById('cfgSchoolLogo').value = "";
+                    document.getElementById('cfgSchoolKop').value = "";
+                    document.getElementById('cfgSchoolStempel').value = "";
+                    showAlert("Berhasil", "Pengaturan Profil Sekolah & Stempel berhasil diperbarui!", "success", loadInitialSettings);
+                }).saveSchoolSettings(name, address, resLogo, resKop, resStempel);
+            }).catch(() => {
+                showLoading(false);
+                showAlert("Error", "Gagal memproses gambar saat upload.", "error");
+            });
+        }
+
+        function handleAddUser(e) {
+            e.preventDefault();
+            const userObj = {
+                name: document.getElementById('usrName').value,
+                nip: document.getElementById('usrNip').value,
+                jabatan: document.getElementById('usrJabatan').value,
+                role: document.getElementById('usrRole').value,
+                username: document.getElementById('usrUsername').value,
+                password: document.getElementById('usrPassword').value
+            };
+            showLoading(true);
+            google.script.run.withSuccessHandler(() => {
+                showLoading(false);
+                showAlert("Pengguna Ditambahkan", "Pengguna baru telah berhasil didaftarkan.", "success");
+                e.target.reset();
+                refreshAdminUsers();
+            }).addUser(userObj);
+        }
+
+        function openEditUserModal(userId) {
+            const u = globalUsers.find(x => x.id === userId);
+            if (u) {
+                document.getElementById('editUsrId').value = u.id;
+                document.getElementById('editUsrName').value = u.name;
+                document.getElementById('editUsrNip').value = u.nip;
+                document.getElementById('editUsrJabatan').value = u.jabatan;
+                document.getElementById('editUsrRole').value = u.role;
+                document.getElementById('editUsrUsername').value = u.username;
+                openModal('modalEditUser');
+            }
+        }
+
+        function handleSaveEditUser(e) {
+            e.preventDefault();
+            const userObj = {
+                id: document.getElementById('editUsrId').value,
+                name: document.getElementById('editUsrName').value,
+                nip: document.getElementById('editUsrNip').value,
+                jabatan: document.getElementById('editUsrJabatan').value,
+                role: document.getElementById('editUsrRole').value,
+                username: document.getElementById('editUsrUsername').value
+            };
+            showLoading(true);
+            google.script.run.withSuccessHandler(() => {
+                showLoading(false);
+                closeModal('modalEditUser');
+                showAlert("Berhasil", "Data pengguna berhasil diperbarui!", "success");
+                refreshAdminUsers();
+            }).updateUser(userObj);
+        }
+
+        function handleAdminChangePassword(e) {
+            e.preventDefault();
+            const session = getSession();
+            const oldPass = document.getElementById('admOldPass').value;
+            const newPass = document.getElementById('admNewPass').value;
+            showLoading(true);
+            google.script.run.withSuccessHandler(res => {
+                showLoading(false);
+                if (res.success) { showAlert("Berhasil", res.message, "success"); e.target.reset(); }
+                else { showAlert("Gagal", res.message, "error"); }
+            }).changePasswordWithOld(session.user.id, oldPass, newPass);
+        }
+
+        function renderTTEBadges(containerId, tteStatus, roleLabel = 'Tendik') {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const tendikBadge = tteStatus.tendikSigned
+                ? `<span class="px-3 py-1 bg-[#e3eee7] text-[#2f523e] rounded-full font-bold border border-[#b4cebe] flex items-center gap-1.5 shadow-2xs"><i class="fa-solid fa-circle-check text-[#3c634d]"></i> ${roleLabel}: Sudah TTE (${tteStatus.tendikSignDate})</span>`
+                : `<span class="px-3 py-1 bg-[#f5eadc] text-[#8d5a24] rounded-full font-bold border border-[#dec39b] flex items-center gap-1.5 shadow-2xs"><i class="fa-solid fa-circle-xmark text-[#b4742d]"></i> ${roleLabel}: Belum TTE</span>`;
+            const ksBadge = tteStatus.ksSigned
+                ? `<span class="px-3 py-1 bg-[#e3eee7] text-[#2f523e] rounded-full font-bold border border-[#b4cebe] flex items-center gap-1.5 shadow-2xs"><i class="fa-solid fa-circle-check text-[#3c634d]"></i> Kepsek: Sudah TTE (${tteStatus.ksSignDate})</span>`
+                : `<span class="px-3 py-1 bg-[#f5eadc] text-[#8d5a24] rounded-full font-bold border border-[#dec39b] flex items-center gap-1.5 shadow-2xs"><i class="fa-solid fa-circle-xmark text-[#b4742d]"></i> Kepsek: Belum TTE</span>`;
+            container.innerHTML = tendikBadge + ksBadge;
+        }
+
+        function refreshKSData() {
+            showLoading(true);
+            const selectedMonth = document.getElementById('ksFilterMonth').value;
+            const selectedTendik = document.getElementById('ksFilterTendik').value;
+            const session = getSession();
+            google.script.run.withSuccessHandler(res => {
+                showLoading(false);
+                globalUsers = res.users;
+                globalJournals = res.journals;
+                const ksUser = res.users.find(u => String(u.id) === String(session.user.id));
+                document.getElementById('ksTTDPreview').innerHTML = ksUser?.ttd ? '<span class="text-[#3c634d] font-bold"><i class="fa-solid fa-check"></i> Scan TTD Terpasang</span>' : '<span class="text-[#c7644f] font-bold">Scan TTD Belum diupload</span>';
+                const tendikSelect = document.getElementById('ksFilterTendik');
+                if (tendikSelect.options.length <= 1) {
+                    let tendikOptionsHtml = '<option value="">-- Pilih Pegawai/Guru --</option>';
+                    res.users.filter(u => u.role === 'Tendik' || u.role === 'Guru').forEach(t => {
+                        tendikOptionsHtml += `<option value="${t.id}">${t.name} (${t.role})</option>`;
+                    });
+                    tendikSelect.innerHTML = tendikOptionsHtml;
+                    tendikSelect.value = selectedTendik;
+                }
+                if (selectedTendik) {
+                    renderTTEBadges('ksTTEStatusContainer', res.tteStatus, res.users.find(u => String(u.id) === String(selectedTendik))?.role || 'Tendik');
+                } else {
+                    document.getElementById('ksTTEStatusContainer').innerHTML = '<span class="px-3 py-1 stone-subtle stone-muted rounded-full font-medium border"><i class="fa-solid fa-info-circle mr-1"></i> Silakan pilih Pegawai/Guru</span>';
+                }
+                const tbody = document.getElementById('ksJournalTableBody');
+                let tbodyHtml = '';
+                const filtered = res.journals.filter(j => selectedTendik ? String(j.tendikId) === String(selectedTendik) : true);
+                if (filtered.length === 0) {
+                    tbodyHtml = `<tr><td colspan="6" class="p-4 text-center italic stone-muted">Tidak ada data jurnal pada bulan ini.</td></tr>`;
+                } else {
+                    filtered.forEach(j => {
+                        const usr = res.users.find(u => String(u.id) === String(j.tendikId));
+                        const roleColor = usr && usr.role === 'Guru' ? 'text-[var(--sage-primary)]' : 'text-[#b4742d]';
+                        let colTime = j.time, colAktivitas = renderFormattedActivity(j.activity), colKendala = renderFormattedActivity(j.issue);
+                        if (usr && usr.role === 'Guru') {
+                            colTime = `<span class="text-xs stone-muted">Mapel:</span><br><b>${j.mapel || '-'}</b>`;
+                            colAktivitas = `<b>Materi:</b> ${j.materi}<br><div class="mt-1 border-t pt-1 border-[#e5dfd4]">${renderFormattedActivity(j.activity)}</div>`;
+                            colKendala = j.ket ? `<b>Absen:</b><br>${renderFormattedActivity(j.ket)}` : '-';
+                        }
+                        const photoBadge = j.docPhoto ? `<div class="mt-1"><button onclick="viewPhoto('${j.id}')" class="text-[10px] text-[var(--sage-primary)] hover:underline flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-image"></i> Lihat Foto</button></div>` : '';
+                        const actionBtns = j.status === 'Disetujui'
+                            ? `<button onclick="unverifyJournal('${j.id}')" class="bg-[#b4742d] hover:bg-[#9b6224] text-white px-2 py-1 rounded text-[10px] cursor-pointer"><i class="fa-solid fa-rotate-left"></i> Batal Setuju</button>`
+                            : `<button onclick="verifyJournal('${j.id}', 'Disetujui')" class="bg-[#456b56] hover:bg-[#365645] text-white px-2 py-1 rounded text-[10px] cursor-pointer">Setujui</button> <button onclick="openRejectModal('${j.id}')" class="bg-[#b5523d] hover:bg-[#994230] text-white px-2 py-1 rounded text-[10px] cursor-pointer">Tolak</button>`;
+                        tbodyHtml += `
+                            <tr class="border-b border-[#e5dfd4]">
+                                <td class="p-2 border border-[#dfd8cc]"><b>${usr ? usr.name : '-'}</b><br><span class="text-[10px] font-bold ${roleColor}">${usr ? usr.role : ''}</span></td>
+                                <td class="p-2 border border-[#dfd8cc]">${j.date}<br><span class="stone-muted">${colTime}</span></td>
+                                <td class="p-2 border border-[#dfd8cc] text-justify">${colAktivitas}${photoBadge}</td>
+                                <td class="p-2 border border-[#dfd8cc] text-justify">${colKendala}</td>
+                                <td class="p-2 border border-[#dfd8cc]"><span class="px-2 py-0.5 text-[10px] rounded font-bold ${j.status === 'Disetujui' ? 'bg-[#e3eee7] text-[#2f523e]' : j.status === 'Ditolak' ? 'bg-[#f6e4de] text-[#a84b36]' : 'bg-[#f5eadc] text-[#8d5a24]'}">${j.status}</span>${j.note ? `<div class="text-[10px] text-[#c7644f] mt-1 italic">Catatan: ${j.note}</div>` : ''}</td>
+                                <td class="p-2 border border-[#dfd8cc] text-center space-x-1">${actionBtns}</td>
+                            </tr>`;
+                    });
+                }
+                tbody.innerHTML = tbodyHtml;
+            }).getDashboardInitialData(selectedTendik || session.user.id, selectedMonth, session.year);
+        }
+
+        function doKsTTE() {
+            const selectedTendik = document.getElementById('ksFilterTendik').value;
+            if (!selectedTendik) { showAlert("Pilihan Kosong", "Silakan pilih Pegawai/Guru terlebih dahulu!", "warning"); return; }
+            document.getElementById('tteTargetRole').value = 'KS';
+            document.getElementById('ttePassphraseInput').value = '';
+            document.getElementById('tteModalDesc').textContent = 'Masukkan Passphrase (Password Login Kepala Sekolah) Anda untuk memberikan TTE.';
+            openModal('modalConfirmTTE');
+        }
+
+        function verifyJournal(id, status) {
+            showLoading(true);
+            google.script.run.withSuccessHandler(() => { showLoading(false); showAlert("Status Diperbarui", "Jurnal kegiatan telah berhasil disetujui.", "success"); refreshKSData(); }).updateJournalStatus(id, status, "");
+        }
+
+        function unverifyJournal(id) {
+            showLoading(true);
+            google.script.run.withSuccessHandler(() => { showLoading(false); showAlert("Persetujuan Dibatalkan", "Persetujuan dicabut. Pengguna kini dapat mengedit kembali jurnal ini.", "warning"); refreshKSData(); }).updateJournalStatus(id, "Menunggu", "Persetujuan dibatalkan oleh Kepala Sekolah.");
+        }
+
+        function openRejectModal(id) {
+            document.getElementById('rejectJournalId').value = id;
+            document.getElementById('rejectNoteText').value = '';
+            openModal('modalRejectNote');
+        }
+
+        function handleConfirmReject(e) {
+            e.preventDefault();
+            const jId = document.getElementById('rejectJournalId').value;
+            const note = document.getElementById('rejectNoteText').value;
+            showLoading(true);
+            google.script.run.withSuccessHandler(() => { showLoading(false); closeModal('modalRejectNote'); showAlert("Jurnal Ditolak", "Catatan revisi telah dikirim.", "warning"); refreshKSData(); }).updateJournalStatus(jId, "Ditolak", note);
+        }
+
+        function refreshTendikData() {
+            showLoading(true);
+            const selectedMonth = document.getElementById('tendikFilterMonth').value;
+            const session = getSession();
+            google.script.run.withSuccessHandler(res => {
+                showLoading(false);
+                globalUsers = res.users;
+                globalJournals = res.journals;
+                const curUser = res.users.find(u => String(u.id) === String(session.user.id));
+                document.getElementById('tendikTTDPreview').innerHTML = curUser?.ttd ? '<span class="text-[#3c634d] font-bold"><i class="fa-solid fa-check"></i> Scan TTD Terpasang</span>' : '<span class="text-[#c7644f] font-bold">Scan TTD Belum diupload</span>';
+                renderTTEBadges('tendikTTEStatusContainer', res.tteStatus, 'Tendik');
+                const myJournals = res.journals.filter(j => String(j.tendikId) === String(session.user.id));
+                const tbody = document.getElementById('tendikJournalTableBody');
+                let tbodyHtml = '';
+                if (myJournals.length === 0) {
+                    tbodyHtml = `<tr><td colspan="6" class="p-4 text-center italic stone-muted">Tidak ada entri jurnal Anda pada bulan ini.</td></tr>`;
+                } else {
+                    myJournals.forEach(j => {
+                        const isLocked = (j.status === 'Disetujui');
+                        const actionBtns = isLocked
+                            ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold stone-muted stone-subtle px-2 py-1 rounded border"><i class="fa-solid fa-lock text-[#b4742d]"></i> Terkunci</span>`
+                            : `<button onclick="editJournalTendik('${j.id}')" class="text-[var(--sage-primary)] hover:underline cursor-pointer">Edit</button> <button onclick="delJournal('${j.id}', 'Tendik')" class="text-[#c7644f] hover:underline ml-1 cursor-pointer">Hapus</button>`;
+                        const photoThumb = j.docPhoto ? `<div class="mt-1"><button onclick="viewPhoto('${j.id}')" class="text-[10px] text-[var(--sage-primary)] hover:underline flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-image"></i> Lihat Foto</button></div>` : '';
+                        tbodyHtml += `
+                            <tr class="border-b border-[#e5dfd4]">
+                                <td class="p-2 border border-[#dfd8cc]">${j.date}</td>
+                                <td class="p-2 border border-[#dfd8cc]">${j.time}</td>
+                                <td class="p-2 border border-[#dfd8cc] text-justify">${renderFormattedActivity(j.activity)}${photoThumb}</td>
+                                <td class="p-2 border border-[#dfd8cc] text-justify">${renderFormattedActivity(j.issue)}</td>
+                                <td class="p-2 border border-[#dfd8cc]"><span class="px-2 py-0.5 text-[10px] rounded font-bold ${j.status === 'Disetujui' ? 'bg-[#e3eee7] text-[#2f523e]' : j.status === 'Ditolak' ? 'bg-[#f6e4de] text-[#a84b36]' : 'bg-[#f5eadc] text-[#8d5a24]'}">${j.status}</span>${j.note ? `<div class="text-[10px] text-[#c7644f] mt-1 font-medium">Revisi: ${j.note}</div>` : ''}</td>
+                                <td class="p-2 border border-[#dfd8cc] text-center space-x-2">${actionBtns}</td>
+                            </tr>`;
+                    });
+                }
+                tbody.innerHTML = tbodyHtml;
+            }).getDashboardInitialData(session.user.id, selectedMonth, session.year);
+        }
+
+        function refreshGuruData() {
+            showLoading(true);
+            const selectedMonth = document.getElementById('guruFilterMonth').value;
+            const session = getSession();
+            google.script.run.withSuccessHandler(res => {
+                showLoading(false);
+                globalUsers = res.users;
+                globalJournals = res.journals;
+                const curUser = res.users.find(u => String(u.id) === String(session.user.id));
+                document.getElementById('guruTTDPreview').innerHTML = curUser?.ttd ? '<span class="text-[#3c634d] font-bold"><i class="fa-solid fa-check"></i> Scan TTD Terpasang</span>' : '<span class="text-[#c7644f] font-bold">Scan TTD Belum diupload</span>';
+                renderTTEBadges('guruTTEStatusContainer', res.tteStatus, 'Guru');
+                const myJournals = res.journals.filter(j => String(j.tendikId) === String(session.user.id));
+                const tbody = document.getElementById('guruJournalTableBody');
+                let tbodyHtml = '';
+                if (myJournals.length === 0) {
+                    tbodyHtml = `<tr><td colspan="6" class="p-4 text-center italic stone-muted">Tidak ada entri jurnal mengajar Anda pada bulan ini.</td></tr>`;
+                } else {
+                    const latest = myJournals[myJournals.length - 1];
+                    if (!document.getElementById('jrnGuruKelas').value) document.getElementById('jrnGuruKelas').value = latest.kelas || '';
+                    if (!document.getElementById('jrnGuruTapel').value) document.getElementById('jrnGuruTapel').value = latest.tapel || '';
+                    if (!document.getElementById('jrnGuruKurikulum').value) document.getElementById('jrnGuruKurikulum').value = latest.kurikulum || '';
+                    myJournals.forEach(j => {
+                        const isLocked = (j.status === 'Disetujui');
+                        const actionBtns = isLocked
+                            ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold stone-muted stone-subtle px-2 py-1 rounded border"><i class="fa-solid fa-lock text-[#b4742d]"></i> Terkunci</span>`
+                            : `<button onclick="editJournalGuru('${j.id}')" class="text-[var(--sage-primary)] hover:underline cursor-pointer">Edit</button> <button onclick="delJournal('${j.id}', 'Guru')" class="text-[#c7644f] hover:underline ml-1 cursor-pointer">Hapus</button>`;
+                        const photoThumb = j.docPhoto ? `<div class="mt-1"><button onclick="viewPhoto('${j.id}')" class="text-[10px] text-[var(--sage-primary)] hover:underline flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-image"></i> Lihat Foto</button></div>` : '';
+                        tbodyHtml += `
+                            <tr class="border-b border-[#e5dfd4]">
+                                <td class="p-2 border border-[#dfd8cc] align-top">${j.date}</td>
+                                <td class="p-2 border border-[#dfd8cc] align-top"><span class="text-xs stone-muted">Mapel:</span> ${j.mapel || '-'}<br><b>Materi:</b> ${j.materi}</td>
+                                <td class="p-2 border border-[#dfd8cc] text-justify align-top">${renderFormattedActivity(j.activity)}${photoThumb}</td>
+                                <td class="p-2 border border-[#dfd8cc] text-justify align-top">${renderFormattedActivity(j.ket) || '-'}</td>
+                                <td class="p-2 border border-[#dfd8cc] align-top"><span class="px-2 py-0.5 text-[10px] rounded font-bold ${j.status === 'Disetujui' ? 'bg-[#e3eee7] text-[#2f523e]' : j.status === 'Ditolak' ? 'bg-[#f6e4de] text-[#a84b36]' : 'bg-[#f5eadc] text-[#8d5a24]'}">${j.status}</span>${j.note ? `<div class="text-[10px] text-[#c7644f] mt-1 font-medium">Revisi: ${j.note}</div>` : ''}</td>
+                                <td class="p-2 border border-[#dfd8cc] text-center space-x-2 align-top">${actionBtns}</td>
+                            </tr>`;
+                    });
+                }
+                tbody.innerHTML = tbodyHtml;
+            }).getDashboardInitialData(session.user.id, selectedMonth, session.year);
+        }
+
+        function doTendikTTE() { document.getElementById('tteTargetRole').value = 'Tendik'; document.getElementById('ttePassphraseInput').value = ''; document.getElementById('tteModalDesc').textContent = 'Masukkan Passphrase (Password Login Anda) untuk memproses TTE Bulanan Tendik.'; openModal('modalConfirmTTE'); }
+        function doGuruTTE() { document.getElementById('tteTargetRole').value = 'Guru'; document.getElementById('ttePassphraseInput').value = ''; document.getElementById('tteModalDesc').textContent = 'Masukkan Passphrase (Password Login Anda) untuk memproses TTE Bulanan Guru.'; openModal('modalConfirmTTE'); }
+
+        function handleConfirmTTE(e) {
+            e.preventDefault();
+            const session = getSession();
+            const role = document.getElementById('tteTargetRole').value;
+            const passphrase = document.getElementById('ttePassphraseInput').value;
+            showLoading(true);
+            if (role === 'Tendik' || role === 'Guru') {
+                const selectedMonth = role === 'Guru' ? document.getElementById('guruFilterMonth').value : document.getElementById('tendikFilterMonth').value;
+                google.script.run.withSuccessHandler(res => {
+                    showLoading(false); closeModal('modalConfirmTTE');
+                    if (res.success) { showAlert("TTE Berhasil", res.message, "success"); role === 'Guru' ? refreshGuruData() : refreshTendikData(); }
+                    else { showAlert("Gagal TTE", res.message, "error"); }
+                }).submitTendikTTE(session.user.id, selectedMonth, session.year, passphrase);
+            } else if (role === 'KS') {
+                const selectedTendik = document.getElementById('ksFilterTendik').value;
+                const selectedMonth = document.getElementById('ksFilterMonth').value;
+                google.script.run.withSuccessHandler(res => {
+                    showLoading(false); closeModal('modalConfirmTTE');
+                    if (res.success) { showAlert("TTE Berhasil", res.message, "success"); refreshKSData(); }
+                    else { showAlert("Peringatan TTE", res.message, "warning"); }
+                }).submitKsTTE(session.user.id, selectedTendik, selectedMonth, session.year, passphrase);
+            }
+        }
+
+        function handleSaveJournal(e) {
+            e.preventDefault();
+            const session = getSession();
+            const photoFile = document.getElementById('jrnDocPhoto').files[0];
+            const existingPhoto = document.getElementById('journalDocPhotoBase64').value;
+            const formattedTime = `${document.getElementById('jrnTimeStart').value} - ${document.getElementById('jrnTimeEnd').value}`;
+            const executeSaveJournal = (photoBase64) => {
+                const entry = {
+                    id: document.getElementById('journalId').value, tendikId: session.user.id,
+                    date: document.getElementById('jrnDate').value, time: formattedTime,
+                    activity: document.getElementById('jrnActivity').value, issue: document.getElementById('jrnIssue').value,
+                    year: session.year, docPhoto: photoBase64
+                };
+                showLoading(true);
+                google.script.run.withSuccessHandler((res) => {
+                    showLoading(false);
+                    if (res && res.success === false) showAlert("Gagal", res.message, "error");
+                    else { resetJournalForm(); showAlert("Berhasil", "Entri jurnal harian Tendik disimpan.", "success"); refreshTendikData(); }
+                }).saveJournalEntry(entry);
+            };
+            if (photoFile) compressImage(photoFile, 400, 400, 0.7, 'image/jpeg', executeSaveJournal);
+            else executeSaveJournal(existingPhoto);
+        }
+
+        function handleSaveJournalGuru(e) {
+            e.preventDefault();
+            const session = getSession();
+            const photoFile = document.getElementById('jrnGuruDocPhoto').files[0];
+            const existingPhoto = document.getElementById('guruJournalDocPhotoBase64').value;
+            const executeSaveJournalGuru = (photoBase64) => {
+                const entry = {
+                    id: document.getElementById('guruJournalId').value, tendikId: session.user.id,
+                    date: document.getElementById('jrnGuruDate').value, time: "-",
+                    activity: document.getElementById('jrnGuruUraian').value, issue: "-",
+                    year: session.year, docPhoto: photoBase64,
+                    mapel: document.getElementById('jrnGuruMapel').value, materi: document.getElementById('jrnGuruMateri').value,
+                    ket: document.getElementById('jrnGuruKet').value, kelas: document.getElementById('jrnGuruKelas').value,
+                    tapel: document.getElementById('jrnGuruTapel').value, kurikulum: document.getElementById('jrnGuruKurikulum').value
+                };
+                showLoading(true);
+                google.script.run.withSuccessHandler((res) => {
+                    showLoading(false);
+                    if (res && res.success === false) showAlert("Gagal", res.message, "error");
+                    else { resetGuruJournalForm(); showAlert("Berhasil", "Entri jurnal mengajar Guru disimpan.", "success"); refreshGuruData(); }
+                }).saveJournalEntry(entry);
+            };
+            if (photoFile) compressImage(photoFile, 400, 400, 0.7, 'image/jpeg', executeSaveJournalGuru);
+            else executeSaveJournalGuru(existingPhoto);
+        }
+
+        function editJournalTendik(id) {
+            const j = globalJournals.find(x => x.id === id);
+            if (!j) return;
+            if (j.status === 'Disetujui') { showAlert("Jurnal Terkunci", "Jurnal ini sudah disetujui Kepala Sekolah.", "warning"); return; }
+            document.getElementById('journalId').value = j.id;
+            document.getElementById('jrnDate').value = j.date;
+            if (j.time && j.time.includes(' - ')) { const parts = j.time.split(' - '); document.getElementById('jrnTimeStart').value = parts[0].trim(); document.getElementById('jrnTimeEnd').value = parts[1].trim(); }
+            document.getElementById('jrnActivity').value = j.activity;
+            document.getElementById('jrnIssue').value = j.issue;
+            document.getElementById('journalDocPhotoBase64').value = j.docPhoto || '';
+            document.getElementById('jrnDocPreview').classList.toggle('hidden', !j.docPhoto);
+            if (j.docPhoto) document.getElementById('jrnDocImg').src = j.docPhoto;
+            window.scrollTo({ top: document.getElementById('tendikPanel').offsetTop, behavior: 'smooth' });
+        }
+
+        function editJournalGuru(id) {
+            const j = globalJournals.find(x => x.id === id);
+            if (!j) return;
+            if (j.status === 'Disetujui') { showAlert("Jurnal Terkunci", "Jurnal ini sudah disetujui Kepala Sekolah.", "warning"); return; }
+            document.getElementById('guruJournalId').value = j.id;
+            document.getElementById('jrnGuruDate').value = j.date;
+            document.getElementById('jrnGuruMapel').value = j.mapel || '';
+            document.getElementById('jrnGuruMateri').value = j.materi || '';
+            document.getElementById('jrnGuruUraian').value = j.activity || '';
+            document.getElementById('jrnGuruKet').value = j.ket || '';
+            document.getElementById('jrnGuruKelas').value = j.kelas || '';
+            document.getElementById('jrnGuruTapel').value = j.tapel || '';
+            document.getElementById('jrnGuruKurikulum').value = j.kurikulum || '';
+            document.getElementById('guruJournalDocPhotoBase64').value = j.docPhoto || '';
+            document.getElementById('jrnGuruDocPreview').classList.toggle('hidden', !j.docPhoto);
+            if (j.docPhoto) document.getElementById('jrnGuruDocImg').src = j.docPhoto;
+            window.scrollTo({ top: document.getElementById('guruPanel').offsetTop, behavior: 'smooth' });
+        }
+
+        function delJournal(id, originRole) {
+            const j = globalJournals.find(x => x.id === id);
+            if (j && j.status === 'Disetujui') { showAlert("Jurnal Terkunci", "Jurnal ini telah disetujui dan tidak dapat dihapus.", "warning"); return; }
+            if (confirm("Hapus jurnal ini?")) {
+                showLoading(true);
+                google.script.run.withSuccessHandler(() => { showLoading(false); originRole === 'Guru' ? refreshGuruData() : refreshTendikData(); }).deleteJournalEntry(id);
+            }
+        }
+
+        function resetJournalForm() {
+            document.getElementById('journalId').value = ''; document.getElementById('journalDocPhotoBase64').value = '';
+            document.getElementById('jrnTimeStart').value = '07:00'; document.getElementById('jrnTimeEnd').value = '15:00';
+            document.getElementById('jrnDocPreview').classList.add('hidden'); document.getElementById('journalForm').reset();
+        }
+
+        function resetGuruJournalForm() {
+            document.getElementById('guruJournalId').value = ''; document.getElementById('guruJournalDocPhotoBase64').value = '';
+            document.getElementById('jrnGuruDocPreview').classList.add('hidden'); document.getElementById('journalGuruForm').reset();
+        }
+
+        function openModal(id) { document.getElementById(id).classList.replace('hidden', 'flex'); }
+        function closeModal(id) { document.getElementById(id).classList.replace('flex', 'hidden'); }
+
+        function viewPhoto(id) {
+            const j = globalJournals.find(x => x.id === id);
+            if (j && j.docPhoto) {
+                document.getElementById('previewModalImg').src = j.docPhoto;
+                const downloadBtn = document.getElementById('downloadPhotoBtn');
+                if (downloadBtn) { downloadBtn.href = j.docPhoto; downloadBtn.download = `Dokumentasi_${j.date || 'Jurnal'}.jpg`; }
+                openModal('modalPhotoPreview');
+            }
+        }
+
+        function handleChangePassword(e) {
+            e.preventDefault();
+            const session = getSession();
+            showLoading(true);
+            google.script.run.withSuccessHandler(() => { showLoading(false); showAlert("Berhasil", "Password akun Anda berhasil diperbarui!", "success"); closeModal('modalPassword'); }).changePassword(session.user.id, document.getElementById('newPassword').value);
+        }
+
+        function handleUploadTTD(e) {
+            e.preventDefault();
+            const session = getSession();
+            const fileInput = document.getElementById('ttdFileInput');
+            if (fileInput.files[0]) {
+                compressImage(fileInput.files[0], 250, 250, 0.7, 'image/jpeg', function(compressedBase64) {
+                    showLoading(true);
+                    google.script.run.withSuccessHandler(() => { showLoading(false); showAlert("Berhasil", "Scan Tanda Tangan berhasil diunggah!", "success"); closeModal('modalTTD'); renderDashboard(session.user.role); }).uploadUserSignature(session.user.id, compressedBase64);
+                });
+            }
+        }
+
+        function renderFormattedActivity(text) {
+            if (!text) return '';
+            const lines = String(text).split('\n');
+            let html = '', isInsideList = false;
+            lines.forEach(line => {
+                const trimmed = line.trim();
+                if (!trimmed) return;
+                const match = trimmed.match(/^([a-zA-Z0-9]+[\.\)]|[\-\*])\s*(.*)/);
+                if (match) {
+                    isInsideList = true;
+                    html += `<div style="display: flex; text-align: justify; margin-bottom: 2px;"><span style="display: inline-block; min-width: 20px; flex-shrink: 0; font-weight: 500;">${match[1]}</span><span style="flex: 1; text-align: justify;">${match[2]}</span></div>`;
+                } else {
+                    html += isInsideList
+                        ? `<div style="display: flex; text-align: justify; margin-bottom: 2px;"><span style="display: inline-block; min-width: 20px; flex-shrink: 0;"></span><span style="flex: 1; text-align: justify;">${trimmed}</span></div>`
+                        : `<div style="text-align: justify; margin-bottom: 2px;">${trimmed}</div>`;
+                }
+            });
+            return html;
+        }
+
+        const monthNamesIndo = { '01': 'JANUARI', '02': 'FEBRUARI', '03': 'MARET', '04': 'APRIL', '05': 'MEI', '06': 'JUNI', '07': 'JULI', '08': 'AGUSTUS', '09': 'SEPTEMBER', '10': 'OKTOBER', '11': 'NOVEMBER', '12': 'DESEMBER' };
+        const monthNamesFull = { '01': 'Januari', '02': 'Februari', '03': 'Maret', '04': 'April', '05': 'Mei', '06': 'Juni', '07': 'Juli', '08': 'Agustus', '09': 'September', '10': 'Oktober', '11': 'November', '12': 'Desember' };
+        const dayNamesIndo = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        function getDayNameOnly(dateStr) { const p = String(dateStr).split('-'); return p.length === 3 ? dayNamesIndo[new Date(p[0], parseInt(p[1]) - 1, p[2]).getDay()] : ''; }
+        function getDateMonthYearOnly(dateStr) { const p = String(dateStr).split('-'); return p.length === 3 ? `${p[2]} ${monthNamesFull[p[1]] || p[1]} ${p[0]}` : ''; }
+        function getTodayFormatted() { const t = new Date(); return `Madiun, ${t.getDate()} ${monthNamesFull[String(t.getMonth() + 1).padStart(2, '0')] || ''} ${t.getFullYear()}`; }
+
+        function preparePrintView(targetId, month, tteStatus) {
+            const session = getSession();
+            const targetUser = globalUsers.find(u => String(u.id) === String(targetId));
+            const ks = globalUsers.find(u => u.role === 'Kepala Sekolah');
+            if (!targetUser) { showAlert("Gagal Cetak", "Data pengguna tidak ditemukan.", "error"); return false; }
+            const isGuru = targetUser.role === 'Guru';
+            const mName = monthNamesIndo[month] || month;
+            document.title = `SiJURDIK_${targetUser.name}_${mName}_${session.year}`;
+            const printTendikEl = document.getElementById('printAreaTendik');
+            const printGuruEl = document.getElementById('printAreaGuru');
+            printTendikEl.classList.add('hidden', 'hidden-print');
+            printGuruEl.classList.add('hidden', 'hidden-print');
+            setPrintOrientation(isGuru);
+            const filteredJournals = globalJournals.filter(j => String(j.tendikId) === String(targetId) && (String(j.date).split('-')[1] || '') === month);
+
+            if (isGuru) {
+                printGuruEl.classList.remove('hidden', 'hidden-print');
+                const latest = filteredJournals[filteredJournals.length - 1] || {};
+                document.getElementById('prtGuruValKelas').textContent = latest.kelas || "-";
+                document.getElementById('prtGuruValTapel').textContent = latest.tapel || "-";
+                document.getElementById('prtGuruValKurikulum').textContent = latest.kurikulum || "-";
+                document.getElementById('prtGuruValBulan').textContent = mName;
+                document.getElementById('prtGuruValName').textContent = targetUser.name;
+                document.getElementById('prtGuruValNip').textContent = targetUser.nip;
+                document.getElementById('prtGuruTableBody').innerHTML = filteredJournals.length === 0
+                    ? `<tr><td colspan="7" class="p-4 text-center border border-black italic">Tidak ada entri jurnal pada bulan ini.</td></tr>`
+                    : filteredJournals.map((j, i) => `
+                        <tr class="border-b border-black">
+                            <td class="p-1.5 border border-black text-center align-top">${i + 1}.</td>
+                            <td class="p-1.5 border border-black text-center align-top whitespace-nowrap"><div class="font-semibold">${getDayNameOnly(j.date)}</div><div>${getDateMonthYearOnly(j.date)}</div></td>
+                            <td class="p-1.5 border border-black text-center align-top">${j.mapel || '-'}</td>
+                            <td class="p-1.5 border border-black text-center align-top font-medium">${j.materi || '-'}</td>
+                            <td class="p-1.5 border border-black text-justify align-top">${renderFormattedActivity(j.activity) || '-'}</td>
+                            <td class="p-1.5 border border-black text-center align-middle">${j.docPhoto ? `<img src="${j.docPhoto}" class="max-h-12 max-w-full mx-auto object-contain">` : `<span class="text-slate-400 italic text-[10px]">-</span>`}</td>
+                            <td class="p-1.5 border border-black text-justify align-top">${renderFormattedActivity(j.ket) || '-'}</td>
+                        </tr>`).join('');
+                document.getElementById('prtGuruCetakDate').textContent = getTodayFormatted();
+                document.getElementById('prtGuruNameSign').textContent = targetUser.name;
+                document.getElementById('prtGuruNipSign').textContent = `NIP ${targetUser.nip}`;
+                const guruImg = document.getElementById('prtGuruTTD');
+                guruImg.classList.toggle('hidden', !(targetUser.ttd && tteStatus?.tendikSigned));
+                if (targetUser.ttd && tteStatus?.tendikSigned) guruImg.src = targetUser.ttd;
+                const ksImg = document.getElementById('prtGuruKsTTD'), ksStempel = document.getElementById('prtGuruKsStempel');
+                if (ks) {
+                    document.getElementById('prtGuruKsNameSign').textContent = ks.name;
+                    document.getElementById('prtGuruKsNipSign').textContent = `NIP ${ks.nip}`;
+                    const showKs = !!(ks.ttd && tteStatus?.ksSigned);
+                    ksImg.classList.toggle('hidden', !showKs);
+                    if (showKs) ksImg.src = ks.ttd;
+                    const showStempel = !!(showKs && currentSchoolSettings?.stempel);
+                    ksStempel.classList.toggle('hidden', !showStempel);
+                    if (showStempel) ksStempel.src = currentSchoolSettings.stempel;
+                }
+            } else {
+                printTendikEl.classList.remove('hidden', 'hidden-print');
+                document.getElementById('prtMonthYear').textContent = `${mName} ${session.year}`;
+                document.getElementById('prtTendikName').textContent = targetUser.name;
+                document.getElementById('prtTendikNip').textContent = targetUser.nip;
+                document.getElementById('prtTendikJabatan').textContent = targetUser.jabatan;
+                document.getElementById('prtTableBody').innerHTML = filteredJournals.length === 0
+                    ? `<tr><td colspan="7" class="p-4 text-center border border-black italic">Tidak ada entri jurnal pada bulan ini.</td></tr>`
+                    : filteredJournals.map((j, i) => `
+                        <tr class="border-b border-black">
+                            <td class="p-1.5 border border-black text-center align-top">${i + 1}</td>
+                            <td class="p-1.5 border border-black text-center align-top whitespace-nowrap"><div class="font-semibold">${getDayNameOnly(j.date)},</div><div>${getDateMonthYearOnly(j.date)}</div></td>
+                            <td class="p-1.5 border border-black text-center align-top whitespace-nowrap">${j.time}</td>
+                            <td class="p-1.5 border border-black text-justify align-top">${renderFormattedActivity(j.activity)}</td>
+                            <td class="p-1.5 border border-black text-justify align-top">${renderFormattedActivity(j.issue)}</td>
+                            <td class="p-1.5 border border-black text-center align-middle">${j.docPhoto ? `<img src="${j.docPhoto}" class="max-h-12 max-w-full mx-auto object-contain">` : `<span class="text-slate-400 italic text-[10px]">-</span>`}</td>
+                            <td class="p-1.5 border border-black text-center font-semibold align-top">${j.status}</td>
+                        </tr>`).join('');
+                document.getElementById('prtCetakDate').textContent = getTodayFormatted();
+                document.getElementById('prtTendikNameSign').textContent = targetUser.name;
+                document.getElementById('prtTendikNipSign').textContent = `NIP ${targetUser.nip}`;
+                const tendikImg = document.getElementById('prtTendikTTD');
+                tendikImg.classList.toggle('hidden', !(targetUser.ttd && tteStatus?.tendikSigned));
+                if (targetUser.ttd && tteStatus?.tendikSigned) tendikImg.src = targetUser.ttd;
+                const ksImg = document.getElementById('prtKsTTD'), ksStempel = document.getElementById('prtKsStempel');
+                if (ks) {
+                    document.getElementById('prtKsNameSign').textContent = ks.name;
+                    document.getElementById('prtKsNipSign').textContent = `NIP ${ks.nip}`;
+                    const showKs = !!(ks.ttd && tteStatus?.ksSigned);
+                    ksImg.classList.toggle('hidden', !showKs);
+                    if (showKs) ksImg.src = ks.ttd;
+                    const showStempel = !!(showKs && currentSchoolSettings?.stempel);
+                    ksStempel.classList.toggle('hidden', !showStempel);
+                    if (showStempel) ksStempel.src = currentSchoolSettings.stempel;
+                }
+            }
+            return true;
+        }
+
+        function printReportTendik() {
+            const session = getSession(), month = document.getElementById('tendikFilterMonth').value;
+            showLoading(true);
+            google.script.run.withSuccessHandler(tteStatus => {
+                showLoading(false);
+                if (preparePrintView(session.user.id, month, tteStatus)) setTimeout(() => { window.print(); document.getElementById('printAreaTendik').classList.add('hidden', 'hidden-print'); }, 500);
+            }).getMonthlyTTEStatus(session.user.id, month, session.year);
+        }
+
+        function printReportGuru() {
+            const session = getSession(), month = document.getElementById('guruFilterMonth').value;
+            showLoading(true);
+            google.script.run.withSuccessHandler(tteStatus => {
+                showLoading(false);
+                if (preparePrintView(session.user.id, month, tteStatus)) setTimeout(() => { window.print(); document.getElementById('printAreaGuru').classList.add('hidden', 'hidden-print'); }, 500);
+            }).getMonthlyTTEStatus(session.user.id, month, session.year);
+        }
+
+        function printReportKS() {
+            const session = getSession(), targetId = document.getElementById('ksFilterTendik').value, month = document.getElementById('ksFilterMonth').value;
+            if (!targetId) { showAlert("Pilih Pegawai/Guru", "Silakan pilih akun yang ingin dicetak!", "warning"); return; }
+            showLoading(true);
+            google.script.run.withSuccessHandler(tteStatus => {
+                showLoading(false);
+                if (preparePrintView(targetId, month, tteStatus)) setTimeout(() => { window.print(); document.getElementById('printAreaTendik').classList.add('hidden', 'hidden-print'); document.getElementById('printAreaGuru').classList.add('hidden', 'hidden-print'); }, 500);
+            }).getMonthlyTTEStatus(targetId, month, session.year);
+        }
+    </script>
+</body>
+</html>
